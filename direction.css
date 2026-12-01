@@ -219,6 +219,11 @@ html{scroll-padding-top:112px}
  .header-social{grid-column:1/-1;grid-row:3;justify-self:start}
 }
 
+/* Management shortcut, visible only after the server confirms the staff session. */
+.nav-admin{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);color:var(--ink);font-size:.875rem;white-space:nowrap}
+.nav-admin:hover,.nav-admin:focus-visible{border-color:var(--brass);color:var(--brass)}
+@media(max-width:1000px){.site-header:has(.nav-admin) .main-nav{grid-column:1}.site-header .nav-admin{grid-column:2;grid-row:2;justify-self:end}}
+@media(max-width:640px){.site-header .nav-admin{grid-row:3}.site-header:has(.nav-admin) .header-social{grid-column:1}}
 /* Homepage free-first-month promo: walnut and sand, matching the Motel à vendre palette. */
 .home-free-promo{display:inline-flex;align-items:center;gap:12px;max-width:100%;margin:0 0 18px;padding:6px 16px 6px 6px;background:#f3e9dd;border:1px solid var(--accent);border-radius:999px;color:#4a3626;font:500 14px/1.45 var(--sans);text-align:left;transition:background .2s,border-color .2s}
 .home-free-promo:hover{background:#efe0cf;border-color:#c4a382}

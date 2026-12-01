@@ -1,10 +1,11 @@
 import test from 'node:test';import fs from 'node:fs';import assert from 'node:assert/strict';import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
 import {handleLiveRequest} from '../release/live-worker.mjs';
 import {invalidateCatalogue} from '../release/live-catalogue.mjs';
 import {itemFromInput} from '../release/listings.mjs';
 import {openLocalD1} from '../deployment/local-d1.mjs';
 // This site's own D1: the six migrated listings, plus a new one (100099) and 100021 withdrawn.
-const db=openLocalD1(':memory:',new URL('../d1/migrations',import.meta.url).pathname);
+const db=openLocalD1(':memory:',fileURLToPath(new URL('../d1/migrations',import.meta.url)));
 const added=itemFromInput({type:'hotel-motel',city:'Québec',price:1900000,illustrative:true,photos:['assets/covers/100030.webp'],copy:{fr:{short:'Hôtel de test à Québec.',description:'Description de test pour un hôtel à Québec, publiée depuis l’administration du site.'}}},'100099');
 await db.prepare("INSERT INTO listings(reference,status,item,published_at,created_at,updated_at,updated_by) VALUES('100099','published',?1,1,1,1,'test')").bind(JSON.stringify(added)).run();
 await db.prepare("UPDATE listings SET status='draft' WHERE reference='100021'").run();
