@@ -63,6 +63,16 @@ test('an already verified website account keeps its normal password and profile 
  assert.equal((await t.client().a('POST','login',{email:owner,password:staffPassword})).status,401,'the previous staff password is no longer a second credential');
 });
 
+test('the seeded owner can finish first-time setup through the normal verified account flow',async()=>{
+ const t=await setup(),c=t.client();
+ await t.db.prepare('UPDATE staff_members SET password_hash=NULL,password_set_at=NULL WHERE email=?1').bind(owner).run();
+ await t.register(c,owner);
+ assert.equal((await c.s('GET','me')).body.role,'owner');
+ await c.a('POST','logout',{});
+ assert.equal((await c.a('POST','login',{email:owner,password:buyerPassword})).status,200);
+ assert.equal((await c.s('GET','me')).body.role,'owner');
+});
+
 test('pre-registering a staff email cannot activate an attacker-chosen password',async()=>{
  const t=await setup(),c=t.client();
  await c.a('POST','signup',{email:owner,password:buyerPassword,consent:true});const oldToken=t.token('verify');

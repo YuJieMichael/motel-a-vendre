@@ -187,7 +187,7 @@ export function createAccountApi({ siteOrigin, now = () => Date.now() }) {
     return db.prepare('SELECT id,email,password_hash,verified_at,created_at FROM users WHERE email=?1').bind(member.email).first();
   }
   async function syncStaffPassword(db, user, passwordHash) {
-    const member = await db.prepare('SELECT id,password_hash FROM staff_members WHERE email=?1 AND active=1 AND password_hash IS NOT NULL').bind(user.email).first();
+    const member = await db.prepare("SELECT id,password_hash FROM staff_members WHERE email=?1 AND active=1 AND (password_hash IS NOT NULL OR role='owner')").bind(user.email).first();
     if (!member || member.password_hash === passwordHash) return;
     await db.batch([
       db.prepare('UPDATE staff_members SET password_hash=?1,password_set_at=?2 WHERE id=?3').bind(passwordHash, sec(), member.id),
@@ -283,7 +283,8 @@ export function createAccountApi({ siteOrigin, now = () => Date.now() }) {
         await limit(db, 'token-ip', ip, 20, 3600);
         const userId = await consumeToken(db, body.token, 'verify');
         await db.prepare('UPDATE users SET verified_at=coalesce(verified_at,?1) WHERE id=?2').bind(sec(), userId).run();
-        const user = await db.prepare('SELECT id,email,created_at FROM users WHERE id=?1').bind(userId).first();
+        const user = await db.prepare('SELECT id,email,password_hash,created_at FROM users WHERE id=?1').bind(userId).first();
+        await syncStaffPassword(db, user, user.password_hash);
         return reply(200, { user: publicUser(user) }, await startSession(db, userId, secure));
       }
       if (is('POST', 'login')) {
