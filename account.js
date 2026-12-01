@@ -18,12 +18,12 @@
  const fail=error=>{
   say(error?.code==='rate'&&error.detail?.retryAfter?t('acctErrRateWait').replace('{minutes}',String(Math.ceil(error.detail.retryAfter/60))):App.accountMessage(error),true);
   if(error?.code==='email_not_confirmed')openAccess('resend',$('#signin-email').value,false);
-  if(error?.code==='link_invalid'&&(linkPurpose==='verify'||linkPurpose==='reset'||resetToken)){openAccess(linkPurpose==='reset'||resetToken?'recover':'resend',null,false);resetToken='';show();}
+  if(error?.code==='link_invalid'&&(linkPurpose==='verify'||['reset','staff','set','invite'].includes(linkPurpose)||resetToken)){openAccess(linkPurpose==='verify'?'resend':'recover',null,false);resetToken='';show();}
   if(error?.code==='link_invalid'&&linkPurpose==='unsubscribe')say(t('acctUnsubscribeInvalid'),true);
   if(error?.code==='email_not_confirmed'||error?.code==='link_invalid'){status.focus();status.scrollIntoView({block:'nearest'});}
   if(error?.code==='session')show();
  };
- let busy=false,resetToken='',linkPurpose='',authBusy=false,authQueue=Promise.resolve();
+ let busy=false,resetToken='',resetKind='reset',linkPurpose='',authBusy=false,authQueue=Promise.resolve();
  // Cloudflare Turnstile, loaded only here and only when a site key is configured.
  const turnstileKey=$('#account-page').dataset.turnstile||'',widgets={};
  let turnstileReady=null;
@@ -105,9 +105,9 @@
  $('#resend-signin').addEventListener('click',()=>{say('');openAccess('signin');});
  $('#resend-recover').addEventListener('click',()=>{say('');openAccess('recover');});
  $('#form-resend').addEventListener('submit',event=>{event.preventDefault();const f=event.currentTarget;guarded(f,async()=>{const email=$('#resend-email').value.trim();try{await account.resendConfirmation(email,App.language(),turnstileToken('resend'));}finally{resetTurnstile('resend');}showSent('acctResendSent',email);});});
- $('#form-new-password').addEventListener('submit',event=>{event.preventDefault();const f=event.currentTarget;guarded(f,async()=>{await account.resetPassword(resetToken,$('#new-password').value);resetToken='';f.reset();say(t('acctPasswordSaved'));show();});});
+ $('#form-new-password').addEventListener('submit',event=>{event.preventDefault();const f=event.currentTarget;guarded(f,async()=>{await (resetKind==='staff'?account.activateStaff(resetToken,$('#new-password').value):account.resetPassword(resetToken,$('#new-password').value));resetToken='';f.reset();say(t('acctPasswordSaved'));show();});});
  $('#form-profile').addEventListener('submit',event=>{event.preventDefault();const f=event.currentTarget;guarded(f,async()=>{const p=await account.updateProfile({full_name:$('#profile-name').value,phone:$('#profile-phone').value,preferred_language:$('#profile-language').value,buyer_budget:$('#profile-budget').value,buyer_regions:$('#profile-regions').value,buyer_timeline:$('#profile-timeline').value});App.dropProfileCache();fillProfile(p||{});say(t('acctProfileSaved'));});});
- $('#account-signout').addEventListener('click',async()=>{await account.signOut();App.clearPersonalData();say(t('acctSignedOut'));show();});
+ $('#account-signout').addEventListener('click',()=>guarded($('#account-member'),async()=>{await account.signOut();App.clearPersonalData();say(t('acctSignedOut'));show();}));
  $('#account-member').addEventListener('change',async event=>{
   const box=event.target.closest('[data-search-alerts]');if(!box)return;
   box.disabled=true;try{const r=await account.setSearchAlerts(box.dataset.searchAlerts,box.checked);box.checked=r.alerts;say(t(r.alerts?'acctAlertsOn':'acctAlertsOff'));}catch(error){box.checked=!box.checked;fail(error);}finally{box.disabled=false;}
@@ -130,7 +130,7 @@
  // Process email links on first load and same-page fragment navigation.
  // Capture and clear each fragment immediately; serialize requests without persisting tokens.
  function queueAuthLink(hash,initial=false){
-  const parsed=MAVAccount.parseAuthHash(hash),purpose=/^#(verify|reset|unsubscribe)=/.exec(hash)?.[1]||'';
+  const parsed=MAVAccount.parseAuthHash(hash),purpose=/^#(verify|reset|unsubscribe|staff|set|invite)=/.exec(hash)?.[1]||'';
   if(!purpose&&!initial)return;
   if(purpose){try{history.replaceState(null,'',location.pathname+location.search);}catch{location.hash='';}}
   authQueue=authQueue.catch(()=>{}).then(async()=>{
@@ -141,7 +141,7 @@
     if(initial)selectTab('signin');
     if(purpose&&!parsed){fail({code:'link_invalid'});show();return;}
     if(parsed?.type==='unsubscribe'){try{const r=await account.unsubscribe(parsed.token);say(t('acctUnsubscribed').replace('{name}',r.name||''));}catch(error){fail(error);}try{await account.refresh();}catch{}show();return;}
-    if(parsed?.type==='reset'){resetToken=parsed.token;say('');show('recovery');$('#new-password').focus();return;}
+    if(['reset','staff'].includes(parsed?.type)){resetToken=parsed.token;resetKind=parsed.type;$('#new-password').minLength=resetKind==='staff'?10:8;$('#form-new-password .request-note').textContent=t(resetKind==='staff'?'acctStaffPasswordHint':'acctPasswordHint');say('');show('recovery');$('#new-password').focus();return;}
     if(parsed?.type==='verify'){
      say(t('acctLoading'));
      try{await account.verify(parsed.token);say(t('acctLinkConfirmed'));}
@@ -152,5 +152,6 @@
   });
  }
  window.addEventListener('hashchange',()=>queueAuthLink(location.hash));
+ window.addEventListener('storage',event=>{if(event.key===MAVAccount.HINT_KEY&&!busy&&!authBusy&&!resetToken)account.refresh().then(()=>show()).catch(fail);});
  queueAuthLink(location.hash,true);
 })();

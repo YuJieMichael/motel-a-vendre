@@ -8,7 +8,7 @@ import {responseHeaders} from './worker.mjs';
 import {withGoogleAdsCsp} from './google-ads-csp.mjs';
 import {createAccountApi} from './account-api.mjs';
 import {runAlerts} from './account-alerts.mjs';
-import {createAdminApi} from './admin-api.mjs';
+import {createAdminApi,protectAdminPage} from './admin-api.mjs';
 import {createEnquiryIntake} from './enquiry-intake.mjs';
 
 const locales={fr:'fr-CA',en:'en-CA',zh:'zh-Hans'};
@@ -73,6 +73,12 @@ export async function handleLiveRequest(request,env){
  }
  if(!['GET','HEAD'].includes(request.method))return wrapped(new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}}));
  if(!local&&(url.hostname==='www.motelavendre.ca'||url.protocol!=='https:'))return wrapped(Response.redirect(site.siteOrigin+url.pathname+url.search,308));
+ if(/^\/admin(?:\/(?:index\.html)?)?$/.test(url.pathname)){
+  const denied=await protectAdminPage(request,env,adminApi);if(denied)return wrapped(denied);
+  const response=await env.ASSETS.fetch(request),headers=new Headers(response.headers);
+  headers.set('Cache-Control','no-store');headers.set('X-Robots-Tag','noindex, nofollow');
+  return wrapped(new Response(response.body,{status:response.status,headers}));
+ }
  if(['/','/index.html'].includes(url.pathname))return wrapped(Response.redirect(new URL('/fr/'+url.search,local?url.origin:site.siteOrigin).href,301));
  if(url.pathname==='/googleb6173475a8eadbeb.html')return wrapped(new Response(request.method==='HEAD'?null:'google-site-verification: googleb6173475a8eadbeb.html',{headers:{'Content-Type':'text/html; charset=utf-8'}}));
  const oldTarget=Routes.legacyTarget(url.pathname);if(oldTarget){const target=new URL(oldTarget,local?url.origin:site.siteOrigin);target.search=url.search;return wrapped(Response.redirect(target.href,301));}

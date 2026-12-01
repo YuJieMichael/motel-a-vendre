@@ -22,7 +22,7 @@ function setup(){
   const set=r.headers.get('set-cookie');if(set){const v=set.split(';')[0];jar=v.endsWith('=')?'':v;}
   return {status:r.status,body:await r.json(),cookie:set};
  };return {call,jar:()=>jar};};
- const linkToken=(kind,i=mails.length-1)=>mails[i].text.match(new RegExp('#'+kind+'=([\\w-]+)'))[1];
+ const linkToken=(kind,i=mails.length-1)=>mails[i].text.match(/#staff=([\w-]+)/)[1];
  const owner=async()=>{const c=client();await c.call('POST','password-link',{email:OWNER});await c.call('POST','set-password',{token:linkToken('set'),password:'motel-owner-2026'});return c;};
  return {env,mails,outside,client,linkToken,owner,changed:()=>changed,db:env.ACCOUNTS.raw,stored,api};
 }
@@ -34,7 +34,7 @@ test('owner is seeded without a password and sets one through an emailed link',a
  assert.equal((await c.call('POST','password-link',{email:'stranger@example.com'})).status,200,'same answer for non-staff');
  assert.equal(t.mails.length,0);
  await c.call('POST','password-link',{email:OWNER});
- assert.equal(t.mails[0].to,OWNER);assert.match(t.mails[0].text,/https:\/\/motelavendre\.ca\/admin\/#set=/);
+ assert.equal(t.mails[0].to,OWNER);assert.match(t.mails[0].text,/https:\/\/motelavendre\.ca\/zh\/account\/#staff=/);
  assert.equal((await c.call('POST','set-password',{token:t.linkToken('set'),password:'short'})).body.error,'weak_password');
  const set=await c.call('POST','set-password',{token:t.linkToken('set'),password:'motel-owner-2026'});
  assert.equal(set.status,200);assert.match(set.cookie,/__Host-mav_staff=.+HttpOnly; SameSite=Strict; Max-Age=43200; Secure/);
@@ -56,7 +56,7 @@ test('owner invites by email; the invitee sets a password and gets operator acce
  const t=setup(),o=await t.owner();
  const inv=await o.call('POST','invite',{email:' Ops@Example.com ',language:'zh'});
  assert.deepEqual(inv.body,{ok:true,mailed:true});
- const mail=t.mails.at(-1);assert.equal(mail.to,'ops@example.com');assert.match(mail.subject,/邀请/);assert.match(mail.text,/achat\.vente\.garderie@gmail\.com/);assert.match(mail.text,/\/admin\/#invite=/);
+ const mail=t.mails.at(-1);assert.equal(mail.to,'ops@example.com');assert.match(mail.subject,/邀请/);assert.match(mail.text,/achat\.vente\.garderie@gmail\.com/);assert.match(mail.text,/\/zh\/account\/#staff=/);
  assert.equal((await o.call('POST','invite',{email:'ops@example.com'})).status,200,'re-inviting a pending member resends');
  const ops=t.client('198.51.100.7');
  assert.equal((await ops.call('POST','set-password',{token:t.linkToken('invite'),password:'operator-pass-1'})).status,200);

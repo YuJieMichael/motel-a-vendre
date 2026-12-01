@@ -174,7 +174,7 @@ document.addEventListener('keydown',event=>{if(event.key!=='Tab')return;const mo
 $$('dialog').forEach(dialog=>{dialog.addEventListener('click',event=>{if(event.target!==dialog||busy)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});});
 $('#enquiry-form').addEventListener('submit',submitEnquiry);$('#save-local-draft').addEventListener('click',saveDraft);$('#download-draft').addEventListener('click',downloadDraft);$('#new-enquiry').addEventListener('click',()=>{if(sent){$('#enquiry-dialog').close();return;}$('#enquiry-success').hidden=true;$('#enquiry-form').hidden=false;$('#enquiry-name').focus();});
 for(const id of ['enquiry-name','enquiry-consent','enquiry-service'])$('#'+id).addEventListener('input',event=>event.target.setCustomValidity(''));
-$('#privacy-trigger').addEventListener('click',()=>$('#privacy-dialog').showModal());$('#clear-data').addEventListener('click',()=>{if(!confirm(t('clearDrafts')))return;try{Object.values(storageKeys).forEach(key=>localStorage.removeItem(key));account?.signOut();saved=new Set();recent=[];latestDraft=null;if(isHome)resetFilters();else renderSaved();notify(t('dataCleared'));}catch{notify(t('storageError'));}});
+$('#privacy-trigger').addEventListener('click',()=>$('#privacy-dialog').showModal());$('#clear-data').addEventListener('click',async()=>{if(!confirm(t('clearDrafts')))return;try{await account?.signOut();Object.values(storageKeys).forEach(key=>localStorage.removeItem(key));saved=new Set();recent=[];latestDraft=null;if(isHome)resetFilters();else renderSaved();notify(t('dataCleared'));}catch{notify(t('storageError'));}});
 $('#copy-share-url').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#share-url').value);$('#share-feedback').textContent=t('linkCopied');}catch{$('#share-url').focus();$('#share-url').select();$('#share-feedback').textContent=t('linkReady');}});
 window.addEventListener('popstate',restoreRoute);window.addEventListener('hashchange',restoreRoute);
 const metricNote=document.createElement('p');metricNote.dataset.i18n='privacyMetrics';$('#privacy-dialog').append(metricNote);
@@ -223,20 +223,24 @@ recordMetric(page==="property"?"property_view":page==="guide"?"guide_view":"page
 // Browser storage is never evidence of permission (or a prerequisite for checking it).
 (function staffControls(){
  const actions=document.querySelector('.header-actions');if(!actions)return;
- let pending=false;
+ let pending=false,revision=0,again=false;
  async function refresh(){
-  if(pending)return;pending=true;
+  if(pending){again=true;return;}pending=true;const requested=revision;
   try{
    const response=await fetch('/api/admin/me',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'},signal:AbortSignal.timeout(10000)});
    const me=response.ok?await response.json():null;
+   if(requested!==revision)return;
    if(!me||!me.email||!['owner','operator'].includes(me.role)){actions.querySelector('.nav-admin')?.remove();return;}
    if(actions.querySelector('.nav-admin'))return;
-   const link=document.createElement('a');link.className='nav-admin';link.href='/admin/';
+   const link=document.createElement('a');link.className='nav-admin';link.href='/admin/?lang='+language;
    link.dataset.i18n='staffManage';link.textContent=t('staffManage');
    actions.insertBefore(link,actions.querySelector('.nav-account'));
-  }catch{actions.querySelector('.nav-admin')?.remove();}
-  finally{pending=false;}
+  }catch{if(requested===revision)actions.querySelector('.nav-admin')?.remove();}
+  finally{pending=false;if(again){again=false;refresh();}}
  }
+ const authChanged=()=>{revision++;actions.querySelector('.nav-admin')?.remove();refresh();};
+ account?.events.addEventListener('auth',authChanged);
+ window.addEventListener('storage',event=>{if(['mav-account','mav-staff'].includes(event.key))authChanged();});
  refresh();
  window.addEventListener('focus',refresh);
  window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});

@@ -175,19 +175,19 @@ const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter(k
 const fmt = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
 // ---- State ----
-let lang = (() => { try { const v = localStorage.getItem('mav_admin_lang'); if (COPY[v]) return v; } catch {} const n = (navigator.language || '').toLowerCase(); return n.startsWith('zh') ? 'zh' : n.startsWith('en') ? 'en' : 'fr'; })();
+let lang = (() => { const requested = new URLSearchParams(location.search).get('lang'); if (Object.hasOwn(COPY, requested)) return requested; try { const v = localStorage.getItem('mav_admin_lang'); if (Object.hasOwn(COPY, v)) return v; } catch {} const n = (navigator.language || '').toLowerCase(); return n.startsWith('zh') ? 'zh' : n.startsWith('en') ? 'en' : 'fr'; })();
+const accountURL = () => lang === 'fr' ? '/fr/compte/' : '/' + lang + '/account/';
 let tab = ['enquiries', 'accounts', 'listings', 'stats', 'audit', 'invite'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'enquiries';
-let staffEmail = '', staffRole = '', gateNotice = '', timers = [], signedIn = null, screen = 'login';
-// Email links land here as #set=TOKEN (password link) or #invite=TOKEN. Capture and clear at once.
-let linkToken = '';
-{ const m = /^#(set|invite)=([A-Za-z0-9_-]{43})$/.exec(location.hash); if (m) { linkToken = m[2]; tab = 'enquiries'; try { history.replaceState(null, '', location.pathname); } catch { location.hash = ''; } } }
+let staffEmail = '', staffRole = '', timers = [], signedIn = null;
+// Older emailed links now finish through the normal account page.
+{ const m = /^#(set|invite)=([A-Za-z0-9_-]{43})$/.exec(location.hash); if (m) { location.replace(accountURL() + '#staff=' + m[2]); return; } }
 const t = () => COPY[lang];
-// Lets the public site show its admin shortcut bar; the bar itself re-checks /api/admin/me.
+// Compatibility hint only; the public management button always checks the server session.
 const staffFlag = on => { try { on ? localStorage.setItem('mav-staff', '1') : localStorage.removeItem('mav-staff'); } catch {} };
 
 class Failure extends Error { constructor(status, code) { super(code || String(status)); this.status = status; this.code = code; } }
 async function api(path, payload) {
- const init = { credentials: 'same-origin', headers: {} };
+ const init = { credentials: 'same-origin', cache: 'no-store', headers: {} };
  if (payload) { init.method = 'POST'; init.headers['Content-Type'] = 'application/json'; init.headers['X-MAV-Admin'] = '1'; init.body = JSON.stringify(payload); }
  let r;
  try { r = await fetch('/api/admin/' + path, init); } catch { throw new Failure(0, 'network'); }
@@ -195,10 +195,14 @@ async function api(path, payload) {
  if (!r.ok) throw new Failure(r.status, data.error);
  return data;
 }
-// A rejected session sends the user back to the sign-in screen; anything else is shown in place.
+// A rejected session returns to the website's normal sign-in page.
 function handle(error) {
- if (error && error.status === 401 && error.code === 'signin_required') { staffFlag(false); signedIn = false; staffEmail = ''; gateNotice = t().expired; render(); return true; }
+ if (error && error.status === 401 && error.code === 'signin_required') { goToAccount(); return true; }
  return false;
+}
+function goToAccount() {
+ clearTimers(); staffFlag(false); signedIn = false; staffEmail = ''; staffRole = ''; root.replaceChildren();
+ location.replace(accountURL());
 }
 
 // ---- Layout ----
@@ -209,59 +213,26 @@ function setDocLang() { document.documentElement.lang = { fr: 'fr-CA', en: 'en-C
 function clearTimers() { for (const id of timers) clearInterval(id); timers = []; }
 const errorText = error => { const c = t(); return error.code === 'rate' ? c.rate : error.code === 'link_invalid' ? c.badLink : error.code === 'weak_password' ? c.weak : error.code === 'invalid_credentials' ? c.badLogin : c.unavailable; };
 
-// kind: 'login' | 'link' | 'set' | 'retry'
-function gate(title, text, kind) {
+function gate(title, text) {
  const c = t(), children = [h('div', { class: 'admin-gate-top' }, h('div', { class: 'admin-gate-brand' }, brandMark(36), h('strong', {}, 'Motel à vendre', h('small', { text: c.staffArea }))), langSwitch()), h('h1', { text: title }), h('p', { class: 'admin-gate-lead', text: text })];
- const err = h('p', { role: 'alert', hidden: !gateNotice, text: gateNotice });
- const field = (label, attrs) => { const input = h('input', attrs); return [h('label', {}, label, input), input]; };
- const textLink = (text, onclick) => h('button', { type: 'button', class: 'admin-text-link', onclick, text });
- if (kind === 'login') {
-  const [emailLabel, email] = field(c.email, { type: 'email', autocomplete: 'username', required: true, maxlength: 150 });
-  const [passLabel, password] = field(c.password, { type: 'password', autocomplete: 'current-password', required: true, maxlength: 128 });
-  const submit = h('button', { class: 'admin-primary', type: 'submit', text: c.login });
-  children.push(h('form', { class: 'admin-login', onsubmit: async e => {
-   e.preventDefault(); submit.disabled = true; err.hidden = true;
-   try { await api('login', { email: email.value.trim(), password: password.value }); gateNotice = ''; await start(); }
-   catch (error) { err.textContent = errorText(error); err.hidden = false; submit.disabled = false; password.value = ''; password.focus(); }
-  } }, emailLabel, passLabel, err, submit, textLink(c.forgot, () => { screen = 'link'; gateNotice = ''; render(); })));
- } else if (kind === 'link') {
-  const [emailLabel, email] = field(c.email, { type: 'email', autocomplete: 'username', required: true, maxlength: 150 });
-  const submit = h('button', { class: 'admin-primary', type: 'submit', text: c.sendLink });
-  const done = h('p', { role: 'status', class: 'admin-message success', hidden: true, text: c.linkSent });
-  children.push(h('form', { class: 'admin-login', onsubmit: async e => {
-   e.preventDefault(); submit.disabled = true; err.hidden = true; done.hidden = true;
-   try { await api('password-link', { email: email.value.trim(), language: lang }); done.hidden = false; }
-   catch (error) { err.textContent = errorText(error); err.hidden = false; }
-   submit.disabled = false;
-  } }, emailLabel, err, done, submit, textLink(c.backToLogin, () => { screen = 'login'; gateNotice = ''; render(); })));
- } else if (kind === 'set') {
-  const [p1Label, p1] = field(c.newPassword, { type: 'password', autocomplete: 'new-password', required: true, minlength: 10, maxlength: 128 });
-  const [p2Label, p2] = field(c.confirmPassword, { type: 'password', autocomplete: 'new-password', required: true, minlength: 10, maxlength: 128 });
-  const submit = h('button', { class: 'admin-primary', type: 'submit', text: c.save });
-  children.push(h('form', { class: 'admin-login', onsubmit: async e => {
-   e.preventDefault(); err.hidden = true;
-   if (p1.value !== p2.value) { err.textContent = c.mismatch; err.hidden = false; return; }
-   submit.disabled = true;
-   try { await api('set-password', { token: linkToken, password: p1.value }); linkToken = ''; screen = 'login'; gateNotice = ''; await start(); }
-   catch (error) { err.textContent = errorText(error); err.hidden = false; submit.disabled = false; }
-  } }, p1Label, p2Label, err, submit, textLink(c.linkTitle, () => { linkToken = ''; screen = 'link'; gateNotice = ''; render(); })));
- } else if (kind === 'retry') {
-  children.push(h('button', { class: 'admin-primary', type: 'button', onclick: start }, icon('refresh', 16), c.refresh));
- }
+ children.push(h('button', { class: 'admin-primary', type: 'button', onclick: start }, icon('refresh', 16), c.refresh));
  return h('main', { class: 'admin-gate' }, h('div', { class: 'admin-gate-card' }, children), h('a', { class: 'admin-gate-back', href: '/' + lang + '/' }, icon('back', 14), c.back));
 }
 
 async function signOut() {
- clearTimers(); staffFlag(false); staffEmail = ''; staffRole = ''; signedIn = false; screen = 'login';
- try { await api('logout', {}); } catch {}
- render();
+ clearTimers();
+ try {
+  await api('logout', {});
+  try { localStorage.removeItem('mav-account'); localStorage.removeItem('mav-account-synced'); } catch {}
+  goToAccount();
+ } catch { fill(root, gate(t().title, t().unavailable, 'retry')); }
 }
 
 async function start() {
  fill(root, h('main', { class: 'admin-gate', 'aria-busy': 'true', text: t().loading }));
  try { const me = await api('me'); staffEmail = me.email; staffRole = me.role; signedIn = true; staffFlag(true); }
  catch (error) {
-  if (error.status === 401) { staffFlag(false); signedIn = false; render(); return; }
+  if (error.status === 401) { goToAccount(); return; }
   setDocLang(); fill(root, gate(t().title, t().unavailable, 'retry')); return;
  }
  render();
@@ -276,9 +247,8 @@ function refreshPending() {
 function render() {
  setDocLang(); clearTimers();
  const c = t();
- if (linkToken) { fill(root, gate(c.setTitle, c.setText, 'set')); return; }
  if (signedIn === null) { start(); return; }
- if (!signedIn) { fill(root, screen === 'link' ? gate(c.linkTitle, c.linkText, 'link') : gate(c.loginTitle, c.loginText, 'login')); return; }
+ if (!signedIn) { goToAccount(); return; }
  if (tab === 'invite' && staffRole !== 'owner') tab = 'enquiries';
  const titles = { enquiries: INBOX[lang].title, accounts: ACCOUNTS[lang].title, listings: LISTINGS[lang].title, stats: LISTINGS[lang].statsTitle, audit: c.audit, invite: INVITE[lang].tab };
  const nav = (id, name, label, badge) => h('button', { type: 'button', class: tab === id ? 'active' : '', 'aria-current': tab === id ? 'page' : null, onclick: () => { tab = id; history.replaceState(null, '', '#' + id); render(); } }, icon(name, 18), h('span', { class: 'admin-nav-label', text: label }), badge || null);
@@ -697,6 +667,19 @@ function inviteTab(panel) {
  draw(); drawTeam(); loadTeam();
 }
 
-window.addEventListener('hashchange', () => { const link = /^#(set|invite)=([A-Za-z0-9_-]{43})$/.exec(location.hash); if (link) { linkToken = link[2]; try { history.replaceState(null, '', location.pathname); } catch {} render(); return; } const v = location.hash.slice(1); if (v !== tab && ['enquiries', 'accounts', 'listings', 'stats', 'audit', 'invite'].includes(v)) { tab = v; render(); } });
+window.addEventListener('hashchange', () => { const link = /^#(set|invite)=([A-Za-z0-9_-]{43})$/.exec(location.hash); if (link) { location.replace(accountURL() + '#staff=' + link[2]); return; } const v = location.hash.slice(1); if (v !== tab && ['enquiries', 'accounts', 'listings', 'stats', 'audit', 'invite'].includes(v)) { tab = v; render(); } });
+let checkingSession = false;
+async function recheckSession() {
+ if (checkingSession || signedIn !== true) return;
+ checkingSession = true;
+ try { const me = await api('me'); staffEmail = me.email; staffRole = me.role; }
+ catch (error) { if (!handle(error)) { clearTimers(); fill(root, gate(t().title, t().unavailable, 'retry')); } }
+ finally { checkingSession = false; }
+}
+window.addEventListener('focus', recheckSession);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recheckSession(); });
+window.addEventListener('storage', event => { if (['mav-account','mav-staff'].includes(event.key)) recheckSession(); });
+window.addEventListener('pagehide', () => { clearTimers(); root.replaceChildren(); });
+window.addEventListener('pageshow', event => { if (event.persisted) start(); });
 render();
 })();

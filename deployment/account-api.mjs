@@ -19,6 +19,31 @@ const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').re
 const fromB64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const randomToken = () => b64u(crypto.getRandomValues(new Uint8Array(32)));
 const sha256 = async s => b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s))));
+export const staffTokenHash = async token => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(token)))).map(b => b.toString(16).padStart(2, '0')).join('');
+const cookieName = secure => secure ? '__Host-mav_session' : 'mav_session';
+const cookie = (secure, value, maxAge) => `${cookieName(secure)}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? '; Secure' : ''}`;
+const requestToken = (request, name) => {
+  const raw = (request.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith(name + '='));
+  const token = raw ? raw.slice(name.length + 1) : '';
+  return /^[A-Za-z0-9_-]{43}$/.test(token) ? token : '';
+};
+export async function readAccountSession(db, request, secure, at = Math.floor(Date.now() / 1000)) {
+  const token = requestToken(request, cookieName(secure));
+  if (!token) return null;
+  const hash = await sha256(token);
+  const user = await db.prepare('SELECT u.id,u.email,u.language,u.created_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?1 AND s.expires_at>=?2 AND u.verified_at IS NOT NULL').bind(hash, at).first();
+  return user ? { ...user, sessionHash: hash } : null;
+}
+// Both entry points sign out the complete browser identity, including legacy staff cookies.
+export async function clearBrowserSessions(db, request, secure) {
+  const staffName = secure ? '__Host-mav_staff' : 'mav_staff';
+  const accountToken = requestToken(request, cookieName(secure)), staffToken = requestToken(request, staffName);
+  const queries = [];
+  if (accountToken) queries.push(db.prepare('DELETE FROM sessions WHERE token_hash=?1').bind(await sha256(accountToken)));
+  if (staffToken) queries.push(db.prepare('DELETE FROM staff_sessions WHERE token_hash=?1').bind(await staffTokenHash(staffToken)));
+  if (queries.length) await db.batch(queries);
+  return [cookie(secure, '', 0), `${staffName}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${secure ? '; Secure' : ''}`];
+}
 function sameBytes(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; }
 
 async function derive(password, salt, iterations) {
@@ -144,15 +169,31 @@ export function createAccountApi({ siteOrigin, now = () => Date.now() }) {
     await db.prepare('INSERT INTO sessions(token_hash,user_id,created_at,expires_at) VALUES(?1,?2,?3,?4)').bind(await sha256(token), userId, t, t + SESSION_DAYS * 86400).run();
     return cookie(secure, token, SESSION_DAYS * 86400);
   }
-  const cookieName = secure => secure ? '__Host-mav_session' : 'mav_session';
-  const cookie = (secure, value, maxAge) => `${cookieName(secure)}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? '; Secure' : ''}`;
-  async function currentUser(db, request, secure) {
-    const raw = (request.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith(cookieName(secure) + '='));
-    const token = raw && raw.slice(cookieName(secure).length + 1);
-    if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
-    const hash = await sha256(token);
-    const user = await db.prepare('SELECT u.id,u.email,u.language,u.created_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?1 AND s.expires_at>=?2 AND u.verified_at IS NOT NULL').bind(hash, sec()).first();
-    return user ? { ...user, sessionHash: hash } : null;
+  const currentUser = (db, request, secure) => readAccountSession(db, request, secure, sec());
+  // A staff password or an emailed staff token can move an existing staff identity
+  // into the normal account system. Never verify a pre-registered password by email alone.
+  async function activateStaffAccount(db, member, passwordHash) {
+    const t = sec();
+    await db.batch([
+      db.prepare('INSERT INTO users(id,email,password_hash,language,consent_at,verified_at,created_at) VALUES(?1,?2,?3,?4,?5,?5,?5) ON CONFLICT(email) DO UPDATE SET password_hash=excluded.password_hash,verified_at=coalesce(users.verified_at,excluded.verified_at)').bind(crypto.randomUUID(), member.email, passwordHash, lang(member.language), t),
+      db.prepare('INSERT OR IGNORE INTO profiles(user_id,preferred_language,updated_at) SELECT id,language,?2 FROM users WHERE email=?1').bind(member.email, t),
+      db.prepare('DELETE FROM sessions WHERE user_id=(SELECT id FROM users WHERE email=?1)').bind(member.email),
+      db.prepare('DELETE FROM auth_tokens WHERE user_id=(SELECT id FROM users WHERE email=?1)').bind(member.email),
+      db.prepare('UPDATE staff_members SET password_hash=?1,password_set_at=?2 WHERE id=?3 AND active=1').bind(passwordHash, t, member.id),
+      db.prepare('DELETE FROM staff_sessions WHERE staff_id=?1').bind(member.id),
+      db.prepare('DELETE FROM staff_tokens WHERE staff_id=?1').bind(member.id),
+      db.prepare("INSERT INTO staff_audit(actor,action,target,at) VALUES(?1,'staff_password',?2,?3)").bind(member.email, member.purpose || 'account_login', t)
+    ]);
+    return db.prepare('SELECT id,email,password_hash,verified_at,created_at FROM users WHERE email=?1').bind(member.email).first();
+  }
+  async function syncStaffPassword(db, user, passwordHash) {
+    const member = await db.prepare('SELECT id,password_hash FROM staff_members WHERE email=?1 AND active=1 AND password_hash IS NOT NULL').bind(user.email).first();
+    if (!member || member.password_hash === passwordHash) return;
+    await db.batch([
+      db.prepare('UPDATE staff_members SET password_hash=?1,password_set_at=?2 WHERE id=?3').bind(passwordHash, sec(), member.id),
+      db.prepare('DELETE FROM staff_sessions WHERE staff_id=?1').bind(member.id),
+      db.prepare('DELETE FROM staff_tokens WHERE staff_id=?1').bind(member.id)
+    ]);
   }
   const publicUser = u => ({ id: u.id, email: u.email, created_at: new Date(u.created_at * 1000).toISOString() });
   async function profileOf(db, userId) {
@@ -166,7 +207,7 @@ export function createAccountApi({ siteOrigin, now = () => Date.now() }) {
   return async function handle(request, env) {
     const url = new URL(request.url), secure = url.protocol === 'https:';
     const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
-    const reply = (status, body, setCookie) => { const h = new Headers(headers); if (setCookie) h.append('Set-Cookie', setCookie); return new Response(request.method === 'HEAD' ? null : JSON.stringify(body), { status, headers: h }); };
+    const reply = (status, body, setCookie) => { const h = new Headers(headers); for (const value of setCookie ? [].concat(setCookie) : []) h.append('Set-Cookie', value); return new Response(request.method === 'HEAD' ? null : JSON.stringify(body), { status, headers: h }); };
     try {
       const db = env.ACCOUNTS;
       if (!db) throw new ApiError(503, 'unavailable');
@@ -249,12 +290,19 @@ export function createAccountApi({ siteOrigin, now = () => Date.now() }) {
         const email = cleanEmail(body.email);
         await limit(db, 'login-ip', ip, 30, 900);
         await limit(db, 'login-email', email, 10, 900);
-        const user = await db.prepare('SELECT id,email,password_hash,verified_at,created_at FROM users WHERE email=?1').bind(email).first();
-        const ok = await verifyPassword(String(body.password || ''), user ? user.password_hash : await dummy(iterationsFor(env)));
+        let user = await db.prepare('SELECT id,email,password_hash,verified_at,created_at FROM users WHERE email=?1').bind(email).first();
+        const member = !user?.verified_at ? await db.prepare('SELECT id,email,password_hash,language FROM staff_members WHERE email=?1 AND active=1 AND password_hash IS NOT NULL').bind(email).first() : null;
+        const passwordHash = member ? member.password_hash : user ? user.password_hash : await dummy(iterationsFor(env));
+        const ok = await verifyPassword(String(body.password || ''), passwordHash);
+        if (member && ok) user = await activateStaffAccount(db, member, passwordHash);
         if (!user || !ok) throw new ApiError(401, 'invalid_credentials');
         if (!user.verified_at) throw new ApiError(403, 'email_not_confirmed');
         // Transparent upgrade when PASSWORD_ITERATIONS changes (one extra hash, this sign-in only).
-        if (iterationsOf(user.password_hash) !== iterationsFor(env)) await db.prepare('UPDATE users SET password_hash=?1 WHERE id=?2').bind(await hashPassword(String(body.password), iterationsFor(env)), user.id).run();
+        if (iterationsOf(user.password_hash) !== iterationsFor(env)) {
+          user.password_hash = await hashPassword(String(body.password), iterationsFor(env));
+          await db.prepare('UPDATE users SET password_hash=?1 WHERE id=?2').bind(user.password_hash, user.id).run();
+        }
+        await syncStaffPassword(db, user, user.password_hash);
         await housekeeping(db);
         return reply(200, { user: publicUser(user) }, await startSession(db, user.id, secure));
       }
@@ -265,6 +313,17 @@ export function createAccountApi({ siteOrigin, now = () => Date.now() }) {
         await limit(db, 'mail-to', email, 3, 3600);
         const user = await db.prepare('SELECT id,language FROM users WHERE email=?1').bind(email).first();
         if (user) await sendMail(env, email, 'reset', body.language || user.language, link(body.language || user.language, 'reset', await issueToken(db, user.id, 'reset', RESET_HOURS)));
+        else {
+          const member = await db.prepare('SELECT id,language FROM staff_members WHERE email=?1 AND active=1').bind(email).first();
+          if (member) {
+            const token = randomToken();
+            await db.batch([
+              db.prepare('DELETE FROM staff_tokens WHERE staff_id=?1').bind(member.id),
+              db.prepare("INSERT INTO staff_tokens(token_hash,staff_id,purpose,expires_at) VALUES(?1,?2,'reset',?3)").bind(await staffTokenHash(token), member.id, sec() + RESET_HOURS * 3600)
+            ]);
+            await sendMail(env, email, 'reset', body.language || member.language, link(body.language || member.language, 'staff', token));
+          }
+        }
         return reply(200, { ok: true }); // Same answer whether or not the address exists.
       }
       if (is('POST', 'reset')) {
@@ -278,13 +337,26 @@ export function createAccountApi({ siteOrigin, now = () => Date.now() }) {
           db.prepare('DELETE FROM sessions WHERE user_id=?1').bind(userId)
         ]);
         const user = await db.prepare('SELECT id,email,created_at FROM users WHERE id=?1').bind(userId).first();
+        await syncStaffPassword(db, user, (await db.prepare('SELECT password_hash FROM users WHERE id=?1').bind(userId).first()).password_hash);
         return reply(200, { user: publicUser(user) }, await startSession(db, userId, secure));
       }
+      if (is('POST', 'activate-staff')) {
+        await limit(db, 'token-ip', ip, 20, 3600);
+        if (!/^[A-Za-z0-9_-]{43}$/.test(body.token || '')) throw new ApiError(400, 'link_invalid');
+        const member = await db.prepare('SELECT m.id,m.email,m.language,t.purpose FROM staff_tokens t JOIN staff_members m ON m.id=t.staff_id WHERE t.token_hash=?1 AND t.expires_at>=?2 AND m.active=1').bind(await staffTokenHash(body.token), sec()).first();
+        if (!member) throw new ApiError(400, 'link_invalid');
+        const problem = passwordProblem(body.password, member.email);
+        if (problem || body.password.length < 10) throw new ApiError(400, problem || 'weak_password');
+        const spent = await db.prepare('DELETE FROM staff_tokens WHERE token_hash=?1 AND expires_at>=?2 RETURNING staff_id').bind(await staffTokenHash(body.token), sec()).first();
+        if (!spent) throw new ApiError(400, 'link_invalid');
+        const user = await activateStaffAccount(db, member, await hashPassword(body.password, iterationsFor(env)));
+        return reply(200, { user: publicUser(user) }, await startSession(db, user.id, secure));
+      }
+      if (is('POST', 'logout')) return reply(200, { ok: true }, await clearBrowserSessions(db, request, secure));
 
       // ---------- Signed-in endpoints
       const user = await currentUser(db, request, secure);
       if (!user) throw new ApiError(401, 'session');
-      if (is('POST', 'logout')) { await db.prepare('DELETE FROM sessions WHERE token_hash=?1').bind(user.sessionHash).run(); return reply(200, { ok: true }, cookie(secure, '', 0)); }
       if (is('GET', 'me')) return reply(200, { user: publicUser(user), profile: await profileOf(db, user.id) });
       if (is('PUT', 'profile')) {
         const p = cleanProfile(body);
@@ -352,7 +424,7 @@ export function createAccountApi({ siteOrigin, now = () => Date.now() }) {
         if (!(await verifyPassword(String(body.password || ''), row.password_hash))) throw new ApiError(401, 'invalid_credentials');
         // Explicit deletes so erasure never depends on the foreign-key pragma.
         await db.batch(['sessions', 'auth_tokens', 'profiles', 'saved_listings', 'saved_searches', 'enquiry_history'].map(t => db.prepare(`DELETE FROM ${t} WHERE user_id=?1`).bind(user.id)).concat(db.prepare('DELETE FROM users WHERE id=?1').bind(user.id)));
-        return reply(200, { ok: true }, cookie(secure, '', 0));
+        return reply(200, { ok: true }, await clearBrowserSessions(db, request, secure));
       }
       throw new ApiError(404, 'not_found');
     } catch (error) {

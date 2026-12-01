@@ -10,7 +10,7 @@ function page({local=false,verify,resend}={}){
  const node=selector=>{if(!nodes.has(selector))nodes.set(selector,new Element());return nodes.get(selector);};
  document={body:{dataset:{page:'account'}},documentElement:{lang:'fr-CA'},querySelector:node,head:{append(){}}};
  node('#account-page').dataset.localPreview=String(local);
- const account={user:null,refresh:async()=>account.user?{user:account.user}:null,verify:async token=>{calls.push(token);if(verify)await verify(token);account.user={id:'11111111-1111-4111-8111-111111111111',email:'qa@example.invalid'};return account.user;},syncSaved:async()=>[],profile:async()=>({}),searches:async()=>[],history:async()=>[],resendConfirmation:async email=>{calls.push(email);if(resend)await resend();}};
+ const account={user:null,refresh:async()=>account.user?{user:account.user}:null,verify:async token=>{calls.push(token);if(verify)await verify(token);account.user={id:'11111111-1111-4111-8111-111111111111',email:'qa@example.invalid'};return account.user;},syncSaved:async()=>[],profile:async()=>({}),searches:async()=>[],history:async()=>[],resendConfirmation:async email=>{calls.push(email);if(resend)await resend();},activateStaff:async(token,password)=>{calls.push({token,password});account.user={id:'11111111-1111-4111-8111-111111111111',email:'staff@example.invalid'};return account.user;}};
  const window=new EventTarget();window.MAVApp={account,t:key=>key+' {email}',language:()=> 'fr',accountMessage:e=>e.code,localSavedReferences:()=>[],setSavedReferences(){}};
  const location={hash:'',pathname:'/fr/compte/',search:''};
  vm.runInNewContext(script,{window,document,location,history:{replaceState:(_s,_t,url)=>{historyWrites.push(url);location.hash='';}},MAVAccount:A,Event,Promise,console});
@@ -23,6 +23,16 @@ test('a confirmation link works in an already open account page and immediately 
  const p=page();await p.settle();const token='a'.repeat(43);p.link('#verify='+token);
  assert.equal(p.location.hash,'');await p.settle();assert.deepEqual(p.calls,[token]);
  assert.equal(p.node('#account-member').hidden,false);assert.match(p.node('#account-status').textContent,/acctLinkConfirmed/);assert.deepEqual(p.historyWrites,['/fr/compte/']);
+});
+
+test('staff invitations and old staff links finish in the normal account form',async()=>{
+ for(const kind of ['staff','set','invite']){
+  const p=page();await p.settle();const token='s'.repeat(43);p.link('#'+kind+'='+token);await p.settle();
+  assert.equal(p.location.hash,'');assert.equal(p.node('#form-new-password').hidden,false);
+  assert.equal(p.node('#new-password').minLength,10);assert.match(p.node('#form-new-password .request-note').textContent,/acctStaffPasswordHint/);
+  p.node('#new-password').value='normal-staff-password-26';p.node('#form-new-password').dispatchEvent(new Event('submit',{cancelable:true}));await p.settle();
+  assert.deepEqual(p.calls,[{token,password:'normal-staff-password-26'}]);assert.equal(p.node('#account-member').hidden,false);
+ }
 });
 
 test('expired confirmation and malformed reset links have the correct recovery forms',async()=>{

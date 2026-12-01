@@ -2,7 +2,22 @@
 // Fully independent: staff accounts, sessions, invitations, enquiries, buyer accounts,
 // listings and their display settings live in this site's D1 (binding ACCOUNTS);
 // including listing photos (listing_photos). Nothing outside this site is read.
-import { hashPassword, verifyPassword } from './account-api.mjs';
+import { hashPassword, verifyPassword, readAccountSession, clearBrowserSessions } from './account-api.mjs';
+
+// The HTML workspace is private too: a stale link must never serve its shell after sign-out.
+export async function protectAdminPage(request, env, api) {
+  const url = new URL(request.url);
+  const access = await api(new Request(new URL('/api/admin/me', url), { headers: request.headers }), env);
+  if (access.ok) return null;
+  const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+  if (access.status === 401) {
+    const preferred = url.searchParams.get('lang') || (request.headers.get('accept-language') || '').slice(0, 2);
+    const language = ['fr', 'en', 'zh'].includes(preferred) ? preferred : 'fr';
+    headers.Location = new URL(language === 'fr' ? '/fr/compte/' : '/' + language + '/account/', url).href;
+    return new Response(null, { status: 303, headers });
+  }
+  return new Response('Service unavailable', { status: 503, headers });
+}
 import { itemFromInput, sellerFromInput, nextReference, rowView, photoKey, photoTypeOf, newPhotoPath, photoStore, ListingError, FREE_DAYS, PHOTO_MAX_BYTES, PHOTOS_PER_LISTING } from './listings.mjs';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -38,7 +53,10 @@ export function createAdminApi({ site, now = () => Date.now(), fetchImpl = (...a
   const sec = () => Math.floor(now() / 1000);
   const cookieName = secure => secure ? '__Host-mav_staff' : 'mav_staff';
   const cookie = (secure, value, maxAge) => `${cookieName(secure)}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure ? '; Secure' : ''}`;
-  const json = (status, body, extra = {}) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', ...extra } });
+  const json = (status, body, extra = {}) => {
+    const headers = new Headers(extra); headers.set('Cache-Control', 'no-store'); headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return Response.json(body, { status, headers });
+  };
 
   async function limit(db, action, key, max, windowSec) {
     const bucket = await hex('staff-' + action + ':' + key), t = sec(), start = t - (t % windowSec);
@@ -48,6 +66,11 @@ export function createAdminApi({ site, now = () => Date.now(), fetchImpl = (...a
   const audit = (db, actor, action, target) => db.prepare('INSERT INTO staff_audit(actor,action,target,at) VALUES(?1,?2,?3,?4)').bind(actor, action, String(target).slice(0, 150), sec());
 
   async function current(db, request, secure) {
+    const account = await readAccountSession(db, request, secure, sec());
+    if (account) {
+      const member = await db.prepare('SELECT id,email,role,language FROM staff_members WHERE email=?1 AND active=1 AND password_hash IS NOT NULL').bind(account.email).first();
+      return member ? { ...member, accountSession: true } : null;
+    }
     const raw = (request.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith(cookieName(secure) + '='));
     const token = raw ? raw.slice(cookieName(secure).length + 1) : '';
     if (!TOKEN.test(token)) return null;
@@ -82,7 +105,7 @@ export function createAdminApi({ site, now = () => Date.now(), fetchImpl = (...a
       return r.ok;
     } catch { return false; }
   }
-  const link = (kind, token) => `${site.siteOrigin}/admin/#${kind}=${token}`;
+  const link = (kind, token, language = 'fr') => `${site.siteOrigin}/${lang(language) === 'fr' ? 'fr/compte' : lang(language) + '/account'}/#staff=${token}`;
   const passwordProblem = (password, email) => typeof password !== 'string' || password.length < 10 || password.length > 128 || password.toLowerCase() === String(email).toLowerCase() || /^(.)\1+$/.test(password);
 
   async function body(request, max = 4096) {
@@ -247,7 +270,7 @@ export function createAdminApi({ site, now = () => Date.now(), fetchImpl = (...a
         if (!EMAIL.test(email)) throw new AdminError(400, 'invalid_input');
         await limit(db, 'link-ip', ip, 5, 3600); await limit(db, 'link-email', email, 3, 3600);
         const member = await db.prepare('SELECT id,language FROM staff_members WHERE email=?1 AND active=1').bind(email).first();
-        if (member) await sendMail(env, email, 'reset', input.language || member.language, { link: link('set', await issueToken(db, member.id, 'reset', RESET_HOURS)) });
+        if (member) await sendMail(env, email, 'reset', input.language || member.language, { link: link('set', await issueToken(db, member.id, 'reset', RESET_HOURS), input.language || member.language) });
         return json(200, { ok: true }); // Same answer whether or not the address is staff.
       }
       if (is('POST', 'set-password')) {
@@ -257,8 +280,12 @@ export function createAdminApi({ site, now = () => Date.now(), fetchImpl = (...a
         const row = await db.prepare('SELECT t.staff_id,t.purpose,m.email FROM staff_tokens t JOIN staff_members m ON m.id=t.staff_id WHERE t.token_hash=?1 AND t.expires_at>=?2 AND m.active=1').bind(await hex(input.token), sec()).first();
         if (!row) throw new AdminError(400, 'link_invalid');
         if (passwordProblem(input.password, row.email)) throw new AdminError(400, 'weak_password');
+        const passwordHash = await hashPassword(input.password);
         await db.batch([
-          db.prepare('UPDATE staff_members SET password_hash=?1,password_set_at=?2 WHERE id=?3').bind(await hashPassword(input.password), sec(), row.staff_id),
+          db.prepare('UPDATE staff_members SET password_hash=?1,password_set_at=?2 WHERE id=?3').bind(passwordHash, sec(), row.staff_id),
+          db.prepare('UPDATE users SET password_hash=?1 WHERE email=?2').bind(passwordHash, row.email),
+          db.prepare('DELETE FROM sessions WHERE user_id=(SELECT id FROM users WHERE email=?1)').bind(row.email),
+          db.prepare('DELETE FROM auth_tokens WHERE user_id=(SELECT id FROM users WHERE email=?1)').bind(row.email),
           db.prepare('DELETE FROM staff_tokens WHERE staff_id=?1').bind(row.staff_id),
           db.prepare('DELETE FROM staff_sessions WHERE staff_id=?1').bind(row.staff_id),
           audit(db, row.email, 'staff_password', row.purpose)
@@ -266,9 +293,9 @@ export function createAdminApi({ site, now = () => Date.now(), fetchImpl = (...a
         return json(200, { ok: true }, { 'Set-Cookie': await startSession(db, row.staff_id, secure) });
       }
       if (is('POST', 'logout')) {
-        const who = await current(db, request, secure);
-        if (who) await db.prepare('DELETE FROM staff_sessions WHERE token_hash=?1').bind(who.sessionHash).run();
-        return json(200, { ok: true }, { 'Set-Cookie': cookie(secure, '', 0) });
+        const headers = new Headers();
+        for (const value of await clearBrowserSessions(db, request, secure)) headers.append('Set-Cookie', value);
+        return json(200, { ok: true }, headers);
       }
 
       // ---- Everything below needs an active staff session ----
@@ -353,7 +380,7 @@ export function createAdminApi({ site, now = () => Date.now(), fetchImpl = (...a
               : db.prepare("INSERT INTO staff_members(id,email,role,active,invited_by,language,created_at) VALUES(?1,?2,'operator',1,?3,?4,?5)").bind(id, email, actor, language, sec()),
             audit(db, actor, 'staff_invite', email)
           ]);
-          const mailed = await sendMail(env, email, 'invite', language, { owner: actor, link: link('invite', await issueToken(db, id, 'invite', INVITE_HOURS)) });
+          const mailed = await sendMail(env, email, 'invite', language, { owner: actor, link: link('invite', await issueToken(db, id, 'invite', INVITE_HOURS), language) });
           return json(200, { ok: true, mailed });
         }
         if (['team/deactivate', 'team/activate', 'team/resend'].includes(route) && request.method === 'POST') {
@@ -368,7 +395,7 @@ export function createAdminApi({ site, now = () => Date.now(), fetchImpl = (...a
             if (m.active !== 1) throw new AdminError(400, 'invalid_input');
             await limit(db, 'invite', who.id, 20, 3600);
             await audit(db, actor, 'staff_resend', m.email).run();
-            const mailed = await sendMail(env, m.email, m.password_set_at ? 'reset' : 'invite', m.language, { owner: actor, link: m.password_set_at ? link('set', await issueToken(db, id, 'reset', RESET_HOURS)) : link('invite', await issueToken(db, id, 'invite', INVITE_HOURS)) });
+            const mailed = await sendMail(env, m.email, m.password_set_at ? 'reset' : 'invite', m.language, { owner: actor, link: m.password_set_at ? link('set', await issueToken(db, id, 'reset', RESET_HOURS), m.language) : link('invite', await issueToken(db, id, 'invite', INVITE_HOURS), m.language) });
             return json(200, { ok: true, mailed });
           }
           return json(200, { ok: true });

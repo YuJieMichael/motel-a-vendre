@@ -15,6 +15,7 @@ test('accounts are opt-in through site configuration',()=>{
 test('email links are read from the fragment only',()=>{
  const token='a'.repeat(43);
  assert.deepEqual(A.parseAuthHash('#verify='+token),{type:'verify',token});assert.deepEqual(A.parseAuthHash('#reset='+token),{type:'reset',token});
+ for(const name of ['staff','set','invite'])assert.deepEqual(A.parseAuthHash('#'+name+'='+token),{type:'staff',token});
  for(const h of ['#listings?lang=fr','#verify=short','#reset='+token+'&x=1','#login='+token])assert.equal(A.parseAuthHash(h),null);
 });
 
@@ -22,6 +23,16 @@ test('favourites merge once per device, then the server stays authoritative',()=
  assert.deepEqual(A.mergeSaved(['1','2'],['2','3'],true),{merged:['2','3','1'],upload:['1']});
  assert.deepEqual(A.mergeSaved(['1','2'],['3'],false),{merged:['3'],upload:[]});
  assert.deepEqual(A.mergeSaved(['../x','1'],['bad','2'],true),{merged:['2','1'],upload:['1']});
+});
+
+test('a failed sign-out keeps the signed-in state and cannot announce an ended session',async()=>{
+ const storage=memory();let fail=false,auth=0;
+ const client=A.createClient(site,{storage,fetchImpl:async()=>{if(fail)throw Error('offline');return Response.json(me);}});
+ client.events.addEventListener('auth',()=>auth++);
+ await client.signIn('a@example.com','longpassword');assert.equal(auth,1);
+ fail=true;await assert.rejects(client.signOut(),error=>error.code==='network');
+ assert.equal(client.user.id,uid);assert.equal(auth,1);
+ fail=false;await client.signOut();assert.equal(client.user,null);assert.equal(auth,2);
 });
 
 test('requests stay same-origin with the CSRF header and the session cookie only',async()=>{
