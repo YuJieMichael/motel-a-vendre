@@ -96,4 +96,4 @@ Direct enquiries: `directEnquiries: true` makes `prepare:release` verify the int
 Deploy (listings release, 1.11.0), in this order:
 
 1. Apply D1 migration `0005_own_listings.sql` to `motel-a-vendre-accounts` (`npx wrangler d1 migrations apply motel-a-vendre-accounts --remote`, or paste it into the dashboard console and record it in `d1_migrations`).
-2. Merge to `main`, then check that the Workers build for that commit succeeded, `/api/catalogue` reports `live` with six listings, and an admin photo upload works.
+2. Merge to `main`, then check that the Workers build for that commit succeeded, `/api/catalogue` reports `live` with the currently published D1 listings, and an admin photo upload works. The bundled local/fallback snapshot was reviewed on 2026-12-02: five published listings, with withdrawn reference 100028 excluded and all retained photo paths in their original order.
