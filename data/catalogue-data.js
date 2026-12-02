@@ -2,9 +2,208 @@
 const MAV_CATALOGUE = {
   "schemaVersion": 1,
   "mode": "main-snapshot",
-  "updatedAt": "2026-11-09T16:13:46.900Z",
+  "updatedAt": "2026-12-02T15:19:13.254Z",
   "source": "motelavendre.ca",
   "items": [
+    {
+      "id": "main-100021",
+      "reference": "100021",
+      "name": "Motel — Laurier-Station",
+      "names": {
+        "fr": "Motel — Laurier-Station",
+        "en": "Motel — Laurier-Station",
+        "zh": "Laurier-Station 汽车旅馆"
+      },
+      "city": "Laurier-Station",
+      "region": "Chaudière-Appalaches",
+      "type": "motel",
+      "price": 1180000,
+      "rooms": null,
+      "roomsText": {
+        "fr": "Environ 17",
+        "en": "Approximately 17",
+        "zh": "约17间"
+      },
+      "acres": 1.2257,
+      "parking": null,
+      "tenure": null,
+      "season": "unknown",
+      "image": "assets/main/100021-001.webp",
+      "photos": [
+        "assets/main/100021-001.webp",
+        "assets/main/100021-002.webp",
+        "assets/main/100021-003.webp",
+        "assets/main/100021-004.webp",
+        "assets/main/100021-005.webp",
+        "assets/main/100021-006.webp",
+        "assets/main/100021-007.webp",
+        "assets/main/100021-008.webp",
+        "assets/main/100021-009.webp",
+        "assets/main/100021-010.webp",
+        "assets/main/100021-011.webp",
+        "assets/main/100021-012.webp",
+        "assets/main/100021-013.webp"
+      ],
+      "facts": [
+        {
+          "label": {
+            "fr": "Année de construction",
+            "en": "Year built",
+            "zh": "建造年份"
+          },
+          "value": {
+            "fr": "1986",
+            "en": "1986",
+            "zh": "1986"
+          }
+        },
+        {
+          "label": {
+            "fr": "Superficie commerciale disponible",
+            "en": "Available commercial area",
+            "zh": "公开商业面积"
+          },
+          "value": {
+            "fr": "6 954 pc",
+            "en": "6,954 sqft",
+            "zh": "6 954 平方英尺"
+          }
+        },
+        {
+          "label": {
+            "fr": "Superficie du terrain",
+            "en": "Lot area",
+            "zh": "土地面积"
+          },
+          "value": {
+            "fr": "53 392 pc",
+            "en": "53,392 sqft",
+            "zh": "53 392 平方英尺"
+          }
+        },
+        {
+          "label": {
+            "fr": "Activité commerciale",
+            "en": "Business type",
+            "zh": "商业类型"
+          },
+          "value": {
+            "fr": "Motel",
+            "en": "Motel",
+            "zh": "汽车旅馆"
+          }
+        },
+        {
+          "label": {
+            "fr": "Chambres du motel",
+            "en": "Motel guest rooms",
+            "zh": "旅馆客房"
+          },
+          "value": {
+            "fr": "Environ 17",
+            "en": "Approximately 17",
+            "zh": "约17间"
+          }
+        },
+        {
+          "label": {
+            "fr": "Stationnement",
+            "en": "Parking",
+            "zh": "停车设施"
+          },
+          "value": {
+            "fr": "Grand stationnement; nombre non publié",
+            "en": "Large parking area; count not published",
+            "zh": "较大停车场，未公开车位数"
+          }
+        },
+        {
+          "label": {
+            "fr": "Évaluation municipale (2026)",
+            "en": "Municipal assessment (2026)",
+            "zh": "市政估值 (2026)"
+          },
+          "value": {
+            "fr": "Terrain: 280 000 $; Bâtiment: 657 300 $; Total: 937 300 $",
+            "en": "Lot: $280,000; Building: $657,300; Total: $937,300",
+            "zh": "土地：280 000 加元；建筑：657 300 加元；合计：937 300 加元"
+          }
+        },
+        {
+          "label": {
+            "fr": "Taxes annuelles",
+            "en": "Annual taxes",
+            "zh": "年度税费"
+          },
+          "value": {
+            "fr": "Municipales (2026): 13 941 $; Scolaires (2025): 697 $; Total: 14 638 $",
+            "en": "Municipal (2026): $13,941; School (2025): $697; Total: $14,638",
+            "zh": "市政税 (2026)：13 941 加元；学校税 (2025)：697 加元；合计：14 638 加元"
+          }
+        },
+        {
+          "label": {
+            "fr": "Inclusions",
+            "en": "Inclusions",
+            "zh": "包含项目"
+          },
+          "value": {
+            "fr": "100 % des actions de la société Motel Rayalco Inc.",
+            "en": "100% share of the company: Motel Rayalco Inc",
+            "zh": "Motel Rayalco Inc.公司100%股权"
+          }
+        },
+        {
+          "label": {
+            "fr": "Exclusions",
+            "en": "Exclusions",
+            "zh": "不包含项目"
+          },
+          "value": {
+            "fr": "Voir la liste des exclusions",
+            "en": "See the list of exclusions",
+            "zh": "以另列不包含清单为准"
+          }
+        }
+      ],
+      "illustrative": false,
+      "copy": {
+        "fr": {
+          "short": "Motel établi à Laurier-Station, près de la sortie de l’autoroute 20, entre Québec et Lévis.",
+          "description": "Motel établi à Laurier-Station, près de la sortie de l’autoroute 20, entre Québec et Lévis. L’emplacement donne une bonne visibilité routière et accès aux restaurants, services et axes de Chaudière-Appalaches. Environ 17 chambres sont annoncées, avec un grand stationnement et une clientèle établie. Le nombre exact de chambres et de places doit être confirmé.\n\nConstruit en 1986, le bâtiment affiche une superficie commerciale de 6 954 pi² sur un terrain de 53 392 pi². La vente annoncée porte sur 100 % des actions de Motel Rayalco Inc.; les exclusions suivent une liste distincte. L’activité peut convenir à un propriétaire-exploitant ou à un investisseur souhaitant étudier des améliorations d’exploitation. Aucun revenu futur n’est garanti.\n\nLes données financières et documents complémentaires sont disponibles sur demande après signature d’une entente de confidentialité. L’évaluation municipale et les taxes publiques apparaissent dans les paramètres ci-dessous.",
+          "features": [
+            "Construction: 1986",
+            "Superficie commerciale: 6 954 pi²",
+            "Superficie du terrain: 53 392 pi²",
+            "Activité commerciale: Motel",
+            "Chambres du motel: Environ 17"
+          ]
+        },
+        "en": {
+          "short": "Established motel in Laurier-Station near the Autoroute 20 exit, between Québec City and Lévis.",
+          "description": "Established motel in Laurier-Station near the Autoroute 20 exit, between Québec City and Lévis. Its roadside location provides visibility and access to restaurants, services and the Chaudière-Appalaches road network. Approximately 17 guest rooms, ample parking and an established customer base are advertised. Confirm the exact room and parking counts.\n\nBuilt in 1986, it has a published commercial area of 6,954 sq. ft. on a 53,392 sq. ft. lot. The offering includes 100% of the shares in Motel Rayalco Inc.; exclusions are covered by a separate list. An owner-operator or investor may examine operating improvements, with no guarantee of future revenue.\n\nFinancial information and supporting records are available on request following a signed confidentiality agreement. Published municipal assessment and taxes are detailed below.",
+          "features": [
+            "Year built: 1986",
+            "Commercial area: 6,954 sq. ft.",
+            "Lot area: 53,392 sq. ft.",
+            "Business type: Motel",
+            "Motel guest rooms: Approximately 17"
+          ]
+        },
+        "zh": {
+          "short": "Laurier-Station成熟汽车旅馆，邻近20号高速出口，位于魁北克市与Lévis之间，路边可见度好，可方便连接Chaudière-Appalaches区域公路、餐厅和日常服务。",
+          "description": "Laurier-Station成熟汽车旅馆，邻近20号高速出口，位于魁北克市与Lévis之间，路边可见度好，可方便连接Chaudière-Appalaches区域公路、餐厅和日常服务。原介绍称约17间客房，带大型停车场及稳定客群；准确房间数与车位数需确认。\n\n1986年建，公开商业面积6,954平方英尺，土地53,392平方英尺。出售内容为Motel Rayalco Inc.公司100%股权，不包含项目另有清单。适合业主自营或投资者研究运营优化，但不保证未来收入。\n\n财务及补充资料需签署保密协议后索取。公开市政估值和税费列于下方。",
+          "features": [
+            "建造年份: 1986",
+            "商业面积: 6,954平方英尺",
+            "土地面积: 53,392平方英尺",
+            "商业类型: 汽车旅馆",
+            "旅馆客房: 约17间"
+          ]
+        }
+      },
+      "real": true
+    },
     {
       "id": "main-100045",
       "reference": "100045",
@@ -103,320 +302,6 @@ const MAV_CATALOGUE = {
       "real": true
     },
     {
-      "id": "main-100021",
-      "reference": "100021",
-      "name": "Motel — Laurier-Station",
-      "names": {
-        "fr": "Motel — Laurier-Station",
-        "en": "Motel — Laurier-Station",
-        "zh": "Laurier-Station 汽车旅馆"
-      },
-      "city": "Laurier-Station",
-      "region": "Chaudière-Appalaches",
-      "type": "motel",
-      "price": 1180000,
-      "rooms": null,
-      "roomsText": {
-        "fr": "Environ 17",
-        "en": "Approximately 17",
-        "zh": "约17间"
-      },
-      "acres": 1.2257,
-      "parking": null,
-      "tenure": null,
-      "season": "unknown",
-      "image": "assets/main/100021-001.webp",
-      "photos": [
-        "assets/main/100021-001.webp",
-        "assets/main/100021-002.webp",
-        "assets/main/100021-003.webp",
-        "assets/main/100021-004.webp",
-        "assets/main/100021-005.webp",
-        "assets/main/100021-006.webp",
-        "assets/main/100021-007.webp",
-        "assets/main/100021-008.webp",
-        "assets/main/100021-009.webp",
-        "assets/main/100021-010.webp",
-        "assets/main/100021-011.webp",
-        "assets/main/100021-012.webp",
-        "assets/main/100021-013.webp"
-      ],
-      "facts": [
-        {
-          "label": {
-            "fr": "Construction",
-            "en": "Year built",
-            "zh": "建造年份"
-          },
-          "value": {
-            "fr": "1986",
-            "en": "1986",
-            "zh": "1986"
-          }
-        },
-        {
-          "label": {
-            "fr": "Superficie commerciale",
-            "en": "Commercial area",
-            "zh": "商业面积"
-          },
-          "value": {
-            "fr": "6 954 pi²",
-            "en": "6,954 sq. ft.",
-            "zh": "6,954平方英尺"
-          }
-        },
-        {
-          "label": {
-            "fr": "Superficie du terrain",
-            "en": "Lot area",
-            "zh": "土地面积"
-          },
-          "value": {
-            "fr": "53 392 pi²",
-            "en": "53,392 sq. ft.",
-            "zh": "53,392平方英尺"
-          }
-        },
-        {
-          "label": {
-            "fr": "Activité commerciale",
-            "en": "Business type",
-            "zh": "商业类型"
-          },
-          "value": {
-            "fr": "Motel",
-            "en": "Motel",
-            "zh": "汽车旅馆"
-          }
-        },
-        {
-          "label": {
-            "fr": "Chambres du motel",
-            "en": "Motel guest rooms",
-            "zh": "旅馆客房"
-          },
-          "value": {
-            "fr": "Environ 17",
-            "en": "Approximately 17",
-            "zh": "约17间"
-          }
-        },
-        {
-          "label": {
-            "fr": "Stationnement",
-            "en": "Parking",
-            "zh": "停车设施"
-          },
-          "value": {
-            "fr": "Grand stationnement; nombre non publié",
-            "en": "Large parking area; count not published",
-            "zh": "较大停车场，未公开车位数"
-          }
-        }
-      ],
-      "illustrative": false,
-      "copy": {
-        "fr": {
-          "short": "Environ 17 chambres pour ce motel à Laurier-Station, près d’une sortie de l’autoroute 20 donnant accès vers Québec et Lévis.",
-          "description": "Environ 17 chambres pour ce motel à Laurier-Station, près d’une sortie de l’autoroute 20 donnant accès vers Québec et Lévis. La fiche décrit un grand stationnement et une exploitation existante. Données publiées : construction de 1986, superficie commerciale de 6 954 pi² et terrain de 53 392 pi². Renseignements financiers disponibles sur demande.",
-          "features": [
-            "Construction: 1986",
-            "Superficie commerciale: 6 954 pi²",
-            "Superficie du terrain: 53 392 pi²",
-            "Activité commerciale: Motel",
-            "Chambres du motel: Environ 17"
-          ]
-        },
-        "en": {
-          "short": "Approximately 17 guest rooms at this Laurier-Station motel, near an Autoroute 20 exit with access toward Québec City and Lévis.",
-          "description": "Approximately 17 guest rooms at this Laurier-Station motel, near an Autoroute 20 exit with access toward Québec City and Lévis. The listing describes a large parking area and an existing operation. Published figures: built in 1986, 6,954 sq. ft. of commercial area and a 53,392 sq. ft. lot. Financial information is available on request.",
-          "features": [
-            "Year built: 1986",
-            "Commercial area: 6,954 sq. ft.",
-            "Lot area: 53,392 sq. ft.",
-            "Business type: Motel",
-            "Motel guest rooms: Approximately 17"
-          ]
-        },
-        "zh": {
-          "short": "约 17 间客房的 Laurier-Station 汽车旅馆，靠近 20 号高速出口，可通往魁北克城及 Lévis。",
-          "description": "约 17 间客房的 Laurier-Station 汽车旅馆，靠近 20 号高速出口，可通往魁北克城及 Lévis。挂牌介绍为现有经营项目，设有较大停车场。公开参数：1986 年建造，商业面积 6,954 平方英尺，土地 53,392 平方英尺。财务资料可申请索取。",
-          "features": [
-            "建造年份: 1986",
-            "商业面积: 6,954平方英尺",
-            "土地面积: 53,392平方英尺",
-            "商业类型: 汽车旅馆",
-            "旅馆客房: 约17间"
-          ]
-        }
-      },
-      "real": true
-    },
-    {
-      "id": "main-100028",
-      "reference": "100028",
-      "name": "Motel — Sherbrooke",
-      "names": {
-        "fr": "Motel — Sherbrooke",
-        "en": "Motel — Sherbrooke",
-        "zh": "Sherbrooke 汽车旅馆"
-      },
-      "city": "Sherbrooke (Brompton/Rock Forest/Saint-Élie/Deauville)",
-      "region": "Estrie",
-      "type": "motel",
-      "price": 1490000,
-      "rooms": 18,
-      "roomsText": {
-        "fr": "18",
-        "en": "18",
-        "zh": "18间"
-      },
-      "acres": 0.9294,
-      "parking": null,
-      "tenure": null,
-      "season": "unknown",
-      "image": "assets/covers/100028.webp",
-      "photos": [
-        "assets/covers/100028.webp"
-      ],
-      "facts": [
-        {
-          "label": {
-            "fr": "Construction",
-            "en": "Year built",
-            "zh": "建造年份"
-          },
-          "value": {
-            "fr": "Non précisée",
-            "en": "Not specified",
-            "zh": "未提供"
-          }
-        },
-        {
-          "label": {
-            "fr": "Superficie commerciale",
-            "en": "Commercial area",
-            "zh": "商业面积"
-          },
-          "value": {
-            "fr": "6 650 pi²",
-            "en": "6,650 sq. ft.",
-            "zh": "6,650平方英尺"
-          }
-        },
-        {
-          "label": {
-            "fr": "Superficie du terrain",
-            "en": "Lot area",
-            "zh": "土地面积"
-          },
-          "value": {
-            "fr": "40 484 pi²",
-            "en": "40,484 sq. ft.",
-            "zh": "40,484平方英尺"
-          }
-        },
-        {
-          "label": {
-            "fr": "Activité commerciale",
-            "en": "Business type",
-            "zh": "商业类型"
-          },
-          "value": {
-            "fr": "Motel",
-            "en": "Motel",
-            "zh": "汽车旅馆"
-          }
-        },
-        {
-          "label": {
-            "fr": "Équipements et particularités",
-            "en": "Amenities and features",
-            "zh": "附加设施"
-          },
-          "value": {
-            "fr": "Sous-sol de 6 pieds ou plus",
-            "en": "Basement height of 6 feet or more",
-            "zh": "地下室层高至少六英尺"
-          }
-        },
-        {
-          "label": {
-            "fr": "Chambres du motel",
-            "en": "Motel guest rooms",
-            "zh": "旅馆客房"
-          },
-          "value": {
-            "fr": "18",
-            "en": "18",
-            "zh": "18间"
-          }
-        },
-        {
-          "label": {
-            "fr": "Piscine",
-            "en": "Pool",
-            "zh": "泳池"
-          },
-          "value": {
-            "fr": "Extérieure",
-            "en": "Outdoor",
-            "zh": "室外泳池"
-          }
-        },
-        {
-          "label": {
-            "fr": "Résidence du propriétaire",
-            "en": "Owner’s residence",
-            "zh": "业主住宅"
-          },
-          "value": {
-            "fr": "Mentionnée dans la description",
-            "en": "Included in the description",
-            "zh": "描述注明设有"
-          }
-        }
-      ],
-      "illustrative": true,
-      "copy": {
-        "fr": {
-          "short": "18 chambres et une résidence pour le propriétaire dans ce motel du boulevard Bourque à Sherbrooke.",
-          "description": "18 chambres et une résidence pour le propriétaire dans ce motel du boulevard Bourque à Sherbrooke. La fiche décrit de grandes chambres, une piscine extérieure, une cour paysagée et la proximité de l’autoroute. Superficies publiées : 6 650 pi² commerciales et terrain de 40 484 pi². Les données d’exploitation et l’inventaire détaillé des chambres sont à demander au courtier.",
-          "features": [
-            "Construction: Non précisée",
-            "Superficie commerciale: 6 650 pi²",
-            "Superficie du terrain: 40 484 pi²",
-            "Activité commerciale: Motel",
-            "Équipements et particularités: Sous-sol de 6 pieds ou plus"
-          ]
-        },
-        "en": {
-          "short": "18 guest rooms and an owner’s residence at this motel on boulevard Bourque in Sherbrooke.",
-          "description": "18 guest rooms and an owner’s residence at this motel on boulevard Bourque in Sherbrooke. The listing describes large rooms, an outdoor pool, landscaped grounds and nearby highway access. Published areas are 6,650 sq. ft. of commercial space and a 40,484 sq. ft. lot. Ask the broker for operating figures and the detailed room inventory.",
-          "features": [
-            "Year built: Not specified",
-            "Commercial area: 6,650 sq. ft.",
-            "Lot area: 40,484 sq. ft.",
-            "Business type: Motel",
-            "Amenities and features: Basement height of 6 feet or more"
-          ]
-        },
-        "zh": {
-          "short": "Sherbrooke 市 boulevard Bourque 汽车旅馆，设 18 间客房及业主住宅。",
-          "description": "Sherbrooke 市 boulevard Bourque 汽车旅馆，设 18 间客房及业主住宅。挂牌注明客房较大，配室外泳池、绿化庭院，邻近高速。商业面积 6,650 平方英尺，土地 40,484 平方英尺。具体经营数据和客房配置清单可向经纪索取。",
-          "features": [
-            "建造年份: 未提供",
-            "商业面积: 6,650平方英尺",
-            "土地面积: 40,484平方英尺",
-            "商业类型: 汽车旅馆",
-            "附加设施: 地下室层高至少六英尺"
-          ]
-        }
-      },
-      "real": true
-    },
-    {
       "id": "main-100030",
       "reference": "100030",
       "name": "Hôtel — Québec",
@@ -446,14 +331,14 @@ const MAV_CATALOGUE = {
       "facts": [
         {
           "label": {
-            "fr": "Construction",
+            "fr": "Année de construction",
             "en": "Year built",
             "zh": "建造年份"
           },
           "value": {
-            "fr": "Non précisée",
-            "en": "Not specified",
-            "zh": "未提供"
+            "fr": "Âge inconnu",
+            "en": "Unknown age",
+            "zh": "建造年份未公开"
           }
         },
         {
@@ -491,13 +376,61 @@ const MAV_CATALOGUE = {
             "en": "2 bars, 15 video-poker machines, indoor pool, 2 banquet rooms",
             "zh": "两个酒吧、15台视频扑克机、室内泳池、两个宴会厅"
           }
+        },
+        {
+          "label": {
+            "fr": "Évaluation municipale (2025)",
+            "en": "Municipal assessment (2025)",
+            "zh": "市政估值 (2025)"
+          },
+          "value": {
+            "fr": "Montants symboliques dans la fiche source; montants réels à confirmer.",
+            "en": "The source displays placeholder amounts; confirm actual figures.",
+            "zh": "原页面为象征性占位金额，实际数额待确认。"
+          }
+        },
+        {
+          "label": {
+            "fr": "Taxes annuelles",
+            "en": "Annual taxes",
+            "zh": "年度税费"
+          },
+          "value": {
+            "fr": "Montants symboliques dans la fiche source; montants réels à confirmer.",
+            "en": "The source displays placeholder amounts; confirm actual figures.",
+            "zh": "原页面为象征性占位金额，实际数额待确认。"
+          }
+        },
+        {
+          "label": {
+            "fr": "Inclusions",
+            "en": "Inclusions",
+            "zh": "包含项目"
+          },
+          "value": {
+            "fr": "Transfert d'actions",
+            "en": "Share transfer",
+            "zh": "股权转让"
+          }
+        },
+        {
+          "label": {
+            "fr": "Exclusions",
+            "en": "Exclusions",
+            "zh": "不包含项目"
+          },
+          "value": {
+            "fr": "Une liste d'exclusion sera fournie après l'acceptation de l'offre.",
+            "en": "An exclusion list will be provided after the offer being accepted.",
+            "zh": "报价获接受后提供不包含清单"
+          }
         }
       ],
       "illustrative": true,
       "copy": {
         "fr": {
-          "short": "82 chambres pour cet hôtel à vendre à Québec.",
-          "description": "82 chambres pour cet hôtel à vendre à Québec. Les installations publiées comprennent une piscine intérieure, deux salles de banquet et deux bars avec 15 appareils de vidéo poker au total. L’adresse, l’année de construction et les superficies ne sont pas publiées. Demandez au courtier l’inventaire des chambres, les renseignements financiers et le détail des installations incluses.",
+          "short": "Hôtel de 82 chambres à Québec, dans La Cité-Limoilou, offert à 12 500 000 $ CA.",
+          "description": "Hôtel de 82 chambres à Québec, dans La Cité-Limoilou, offert à 12 500 000 $ CA. L’établissement comprend deux bars équipés de quinze appareils de vidéo poker, une piscine intérieure et deux salles de banquet. L’adresse détaillée et l’année de construction ne sont pas publiées.\n\nLa vente est présentée comme un transfert d’actions. Une liste d’exclusions doit être fournie après acceptation de l’offre. Les détails d’exploitation, autorisations et documents financiers sont à confirmer auprès de l’équipe. Les évaluations et taxes rendues publiques sont détaillées ci-dessous; aucune projection de rendement n’est annoncée.",
           "features": [
             "Construction: Non précisée",
             "Activité commerciale: Hôtel",
@@ -506,8 +439,8 @@ const MAV_CATALOGUE = {
           ]
         },
         "en": {
-          "short": "82 guest rooms at this hotel offering in Québec City.",
-          "description": "82 guest rooms at this hotel offering in Québec City. Published facilities include an indoor pool, two banquet rooms and two bars with 15 video-poker machines in total. The address, construction year and floor areas are not published. Ask the broker for the room inventory, financial information and details of the included facilities.",
+          "short": "An 82-room hotel offering in Québec City’s La Cité-Limoilou at CAD $12,500,000.",
+          "description": "An 82-room hotel offering in Québec City’s La Cité-Limoilou at CAD $12,500,000. Advertised facilities are two bars with fifteen video-poker machines, an indoor pool and two banquet rooms. The exact address and construction year are unpublished.\n\nThe offering is described as a share transfer, with an exclusion list to be supplied after an offer is accepted. Confirm operations, permits and financial records with the team. Public assessment and taxes appear below; no projected investment return is represented.",
           "features": [
             "Year built: Not specified",
             "Business type: Hotel",
@@ -516,13 +449,200 @@ const MAV_CATALOGUE = {
           ]
         },
         "zh": {
-          "short": "魁北克城酒店项目，设 82 间客房。挂牌列有室内泳池、两个宴会厅、两个酒吧及共 15 台视频扑克机。",
-          "description": "魁北克城酒店项目，设 82 间客房。挂牌列有室内泳池、两个宴会厅、两个酒吧及共 15 台视频扑克机。具体地址、建造年份及面积未公开。可向经纪索取客房清单、财务资料及设施包含明细。",
+          "short": "魁北克市La Cité-Limoilou酒店项目，82间客房，要价1,250万加元。",
+          "description": "魁北克市La Cité-Limoilou酒店项目，82间客房，要价1,250万加元。公开配套包括2间酒吧、15台视频扑克机、室内泳池及2间宴会厅。详细地址和建造年份未公开。\n\n交易注明股权转让，卖方将在报价获接受后提供不包含项目清单。经营、许可及财务文件须向团队确认。公开估值和税费见下方，不作收益预测。",
           "features": [
             "建造年份: 未提供",
             "商业类型: 酒店",
             "酒店客房: 82间",
             "设施: 两个酒吧、15台视频扑克机、室内泳池、两个宴会厅"
+          ]
+        }
+      },
+      "real": true
+    },
+    {
+      "id": "main-100024",
+      "reference": "100024",
+      "name": "Hôtel — Saint-Sauveur",
+      "names": {
+        "fr": "Hôtel — Saint-Sauveur",
+        "en": "Hotel — Saint-Sauveur",
+        "zh": "Saint-Sauveur 酒店"
+      },
+      "city": "Saint-Sauveur",
+      "region": "Laurentides",
+      "type": "hotel",
+      "price": 4890000,
+      "rooms": null,
+      "roomsText": {
+        "fr": "",
+        "en": "",
+        "zh": ""
+      },
+      "acres": null,
+      "parking": null,
+      "tenure": null,
+      "season": "unknown",
+      "image": "assets/covers/100024.webp",
+      "photos": [
+        "assets/covers/100024.webp"
+      ],
+      "facts": [
+        {
+          "label": {
+            "fr": "Nombre de chambres",
+            "en": "Guest-room count",
+            "zh": "客房数量"
+          },
+          "value": {
+            "fr": "Non publié; à confirmer auprès du courtier",
+            "en": "Not published; confirm with the broker",
+            "zh": "未公开，待经纪确认"
+          }
+        },
+        {
+          "label": {
+            "fr": "Année de construction",
+            "en": "Year built",
+            "zh": "建造年份"
+          },
+          "value": {
+            "fr": "2003",
+            "en": "2003",
+            "zh": "2003"
+          }
+        },
+        {
+          "label": {
+            "fr": "Activité commerciale",
+            "en": "Business type",
+            "zh": "商业类型"
+          },
+          "value": {
+            "fr": "Hôtel",
+            "en": "Hotel",
+            "zh": "酒店"
+          }
+        },
+        {
+          "label": {
+            "fr": "Superficie commerciale publiée",
+            "en": "Published commercial area",
+            "zh": "源页商业面积"
+          },
+          "value": {
+            "fr": "55 555 pi²; à confirmer",
+            "en": "55,555 sq. ft.; to be confirmed",
+            "zh": "55,555平方英尺，待确认"
+          }
+        },
+        {
+          "label": {
+            "fr": "Eau et égouts",
+            "en": "Water and sewer",
+            "zh": "供水与排污"
+          },
+          "value": {
+            "fr": "Aqueduc et égouts municipaux",
+            "en": "Municipal water and sewer",
+            "zh": "市政供水及排污"
+          }
+        },
+        {
+          "label": {
+            "fr": "Forme de transaction annoncée",
+            "en": "Listed transaction structure",
+            "zh": "挂牌交易形式"
+          },
+          "value": {
+            "fr": "Transfert d’actions; modalités à confirmer",
+            "en": "Share transfer; details to confirm",
+            "zh": "股份转让，具体条款待确认"
+          }
+        },
+        {
+          "label": {
+            "fr": "Évaluation municipale (2025)",
+            "en": "Municipal assessment (2025)",
+            "zh": "市政估值 (2025)"
+          },
+          "value": {
+            "fr": "Terrain: 831 600 $; Bâtiment: 2 558 800 $; Total: 3 390 400 $",
+            "en": "Lot: $831,600; Building: $2,558,800; Total: $3,390,400",
+            "zh": "土地：831 600 加元；建筑：2 558 800 加元；合计：3 390 400 加元"
+          }
+        },
+        {
+          "label": {
+            "fr": "Taxes annuelles",
+            "en": "Annual taxes",
+            "zh": "年度税费"
+          },
+          "value": {
+            "fr": "Municipales (2025): 62 338 $; Scolaires (2025): 2 409 $; Total: 64 747 $",
+            "en": "Municipal (2025): $62,338; School (2025): $2,409; Total: $64,747",
+            "zh": "市政税 (2025)：62 338 加元；学校税 (2025)：2 409 加元；合计：64 747 加元"
+          }
+        },
+        {
+          "label": {
+            "fr": "Inclusions",
+            "en": "Inclusions",
+            "zh": "包含项目"
+          },
+          "value": {
+            "fr": "transfert d'actions",
+            "en": "share transfer",
+            "zh": "股权转让；具体项目以文件为准"
+          }
+        },
+        {
+          "label": {
+            "fr": "Exclusions",
+            "en": "Exclusions",
+            "zh": "不包含项目"
+          },
+          "value": {
+            "fr": "Le VENDEUR fournira une liste des éléments inclus après l'acceptation d'une offre.",
+            "en": "The SELLER will provide an inclusion list after an offer has been accepted.",
+            "zh": "原不包含栏目注明：卖方将在报价获接受后提供包含项目清单"
+          }
+        }
+      ],
+      "illustrative": true,
+      "copy": {
+        "fr": {
+          "short": "Hôtel à Saint-Sauveur, offert à 4 890 000 $ CA, avec adresse précise non publiée.",
+          "description": "Hôtel à Saint-Sauveur, offert à 4 890 000 $ CA, avec adresse précise non publiée. La fiche indique un usage commercial, une construction de 2003 et une unité commerciale. Le nombre de chambres est à confirmer. La superficie commerciale affichée de 55 555 pi² est une donnée à confirmer, non une superficie vérifiée.\n\nLa structure de transaction annoncée est un transfert d’actions. Le vendeur doit fournir la liste des éléments inclus après acceptation d’une offre; les modalités exactes sont à examiner dans les documents. Le dossier existant mentionne l’aqueduc et les égouts municipaux. Les chiffres d’évaluation et de taxes accessibles publiquement sont repris ci-dessous. Les autres renseignements et données d’exploitation sont à demander à l’équipe.",
+          "features": [
+            "Nombre de chambres: Non publié; à confirmer auprès du courtier",
+            "Construction: 2003",
+            "Activité commerciale: Hôtel",
+            "Superficie commerciale publiée: 55 555 pi²; à confirmer",
+            "Eau et égouts: Aqueduc et égouts municipaux"
+          ]
+        },
+        "en": {
+          "short": "Hotel offering in Saint-Sauveur at CAD $4,890,000; the precise address is not published.",
+          "description": "Hotel offering in Saint-Sauveur at CAD $4,890,000; the precise address is not published. The source identifies commercial use, construction in 2003 and one commercial unit. The guest-room count is to be confirmed. Its displayed 55,555 sq. ft. commercial area requires confirmation and is not a verified measurement.\n\nThe stated transaction structure is a share transfer. The seller will provide a list of included items following acceptance of an offer; confirm the exact terms in the documents. Existing file information notes municipal water and sewer services. Public assessment and tax figures appear below. Request other property and operating information from the team.",
+          "features": [
+            "Guest-room count: Not published; confirm with the broker",
+            "Year built: 2003",
+            "Business type: Hotel",
+            "Published commercial area: 55,555 sq. ft.; to be confirmed",
+            "Water and sewer: Municipal water and sewer"
+          ]
+        },
+        "zh": {
+          "short": "Saint-Sauveur酒店项目，要价489万加元，具体地址不公开。",
+          "description": "Saint-Sauveur酒店项目，要价489万加元，具体地址不公开。公开页面列为商业用途、2003年建筑、1个商业单元，客房数待确认。页面显示的55,555平方英尺商业面积尚需核实，不应当作已验证的实测面积。\n\n交易形式注明股权转让，卖方将在接受报价后提供包含项目清单，具体范围以文件为准。现有资料记载市政供水和排污。公开市政估值和税费见下方，其他物业及经营资料请向团队索取。",
+          "features": [
+            "客房数量: 未公开，待经纪确认",
+            "建造年份: 2003",
+            "商业类型: 酒店",
+            "源页商业面积: 55,555平方英尺，待确认",
+            "供水与排污: 市政供水及排污"
           ]
         }
       },
@@ -627,13 +747,61 @@ const MAV_CATALOGUE = {
             "en": "Electric baseboard units",
             "zh": "电暖踢脚线"
           }
+        },
+        {
+          "label": {
+            "fr": "Évaluation municipale (2022)",
+            "en": "Municipal assessment (2022)",
+            "zh": "市政估值 (2022)"
+          },
+          "value": {
+            "fr": "Terrain: 311 600 $; Bâtiment: 669 400 $; Total: 981 000 $",
+            "en": "Lot: $311,600; Building: $669,400; Total: $981,000",
+            "zh": "土地：311 600 加元；建筑：669 400 加元；合计：981 000 加元"
+          }
+        },
+        {
+          "label": {
+            "fr": "Taxes annuelles",
+            "en": "Annual taxes",
+            "zh": "年度税费"
+          },
+          "value": {
+            "fr": "Municipales (2026): 17 752 $; Scolaires (2026): 755 $; Total: 18 507 $",
+            "en": "Municipal (2026): $17,752; School (2026): $755; Total: $18,507",
+            "zh": "市政税 (2026)：17 752 加元；学校税 (2026)：755 加元；合计：18 507 加元"
+          }
+        },
+        {
+          "label": {
+            "fr": "Inclusions",
+            "en": "Inclusions",
+            "zh": "包含项目"
+          },
+          "value": {
+            "fr": "100% de la entreprise",
+            "en": "100% company",
+            "zh": "企业100%；交易形式须以文件确认"
+          }
+        },
+        {
+          "label": {
+            "fr": "Exclusions",
+            "en": "Exclusions",
+            "zh": "不包含项目"
+          },
+          "value": {
+            "fr": "effets personnels",
+            "en": "personal belongings",
+            "zh": "个人物品"
+          }
         }
       ],
       "illustrative": true,
       "copy": {
         "fr": {
-          "short": "Motel à vendre à Sainte-Adèle, dans les Laurentides.",
-          "description": "Motel à vendre à Sainte-Adèle, dans les Laurentides. La fiche détaillée du courtier indique une construction de 1959 et un terrain de 45 000 pi², avec chauffage par plinthes électriques, aqueduc et égouts municipaux. Le nombre de chambres n’est pas publié et l’adresse reste à vérifier. Demandez au courtier l’inventaire des chambres, les renseignements d’exploitation et les inclusions.",
+          "short": "Commerce de motel à Sainte-Adèle, offert à 1 590 000 $ CA.",
+          "description": "Commerce de motel à Sainte-Adèle, offert à 1 590 000 $ CA. Le nombre de chambres est à confirmer auprès de l’équipe. La transaction indiquée porte sur 100 % de l’entreprise; les effets personnels sont exclus.\n\nLes renseignements déjà vérifiés au dossier mentionnent un bâtiment de 1959, un terrain de 45 000 pi², des plinthes électriques, l’aqueduc et les égouts municipaux. L’adresse précise demeure non publiée sur cette plateforme. Les chiffres d’évaluation et de taxes accessibles publiquement sont détaillés ci-dessous. Le nombre de chambres, l’exploitation et les documents financiers sont à confirmer auprès de l’équipe.",
           "features": [
             "Nombre de chambres: Non publié; à confirmer auprès du courtier",
             "Activité commerciale: Motel",
@@ -643,8 +811,8 @@ const MAV_CATALOGUE = {
           ]
         },
         "en": {
-          "short": "Motel offering in Sainte-Adèle, in the Laurentides.",
-          "description": "Motel offering in Sainte-Adèle, in the Laurentides. The broker’s detailed listing gives a 1959 construction year and a 45,000 sq. ft. lot, with electric baseboard heating and municipal water and sewer. The guest-room count is not published, and the address remains to be verified. Ask the broker for the room inventory, operating information and inclusions.",
+          "short": "Motel business offered in Sainte-Adèle for CAD $1,590,000.",
+          "description": "Motel business offered in Sainte-Adèle for CAD $1,590,000. Confirm the guest-room count with the team. The stated transaction includes 100% of the business and excludes personal belongings.\n\nPreviously verified file information identifies a 1959 building, a 45,000 sq. ft. lot, electric baseboard heating and municipal water and sewer services. This platform does not publish an exact address. Public assessment and tax figures appear below. Confirm room count, operations and financial documents with the team.",
           "features": [
             "Guest-room count: Not published; confirm with the broker",
             "Business type: Motel",
@@ -654,153 +822,14 @@ const MAV_CATALOGUE = {
           ]
         },
         "zh": {
-          "short": "Sainte-Adèle 汽车旅馆，位于 Laurentides 地区。",
-          "description": "Sainte-Adèle 汽车旅馆，位于 Laurentides 地区。经纪详细挂牌注明：1959 年建造，土地 45,000 平方英尺，电暖踢脚线采暖，市政供水及排污。客房数量未公开，具体地址仍待核实。可向经纪索取客房清单、经营资料及交易包含项目。",
+          "short": "Sainte-Adèle汽车旅馆业务，要价159万加元。",
+          "description": "Sainte-Adèle汽车旅馆业务，要价159万加元。客房数量需向团队确认，交易范围注明为企业100%，个人物品不含在内。\n\n现有已核实资料记载：1959年建筑、土地45,000平方英尺、电踢脚线供暖、市政供水及排污。本平台继续不公开准确地址。公开市政估值和税费列于下方；客房数、运营及财务文件需进一步向团队确认。",
           "features": [
             "客房数量: 未公开，待经纪确认",
             "商业类型: 汽车旅馆",
             "供水与排污: 市政供水及排污",
             "建造年份: 1959",
             "土地面积: 45,000 平方英尺"
-          ]
-        }
-      },
-      "real": true
-    },
-    {
-      "id": "main-100024",
-      "reference": "100024",
-      "name": "Hôtel — Saint-Sauveur",
-      "names": {
-        "fr": "Hôtel — Saint-Sauveur",
-        "en": "Hotel — Saint-Sauveur",
-        "zh": "Saint-Sauveur 酒店"
-      },
-      "city": "Saint-Sauveur",
-      "region": "Laurentides",
-      "type": "hotel",
-      "price": 4890000,
-      "rooms": null,
-      "roomsText": {
-        "fr": "",
-        "en": "",
-        "zh": ""
-      },
-      "acres": null,
-      "parking": null,
-      "tenure": null,
-      "season": "unknown",
-      "image": "assets/covers/100024.webp",
-      "photos": [
-        "assets/covers/100024.webp"
-      ],
-      "facts": [
-        {
-          "label": {
-            "fr": "Nombre de chambres",
-            "en": "Guest-room count",
-            "zh": "客房数量"
-          },
-          "value": {
-            "fr": "Non publié; à confirmer auprès du courtier",
-            "en": "Not published; confirm with the broker",
-            "zh": "未公开，待经纪确认"
-          }
-        },
-        {
-          "label": {
-            "fr": "Construction",
-            "en": "Year built",
-            "zh": "建造年份"
-          },
-          "value": {
-            "fr": "2003",
-            "en": "2003",
-            "zh": "2003"
-          }
-        },
-        {
-          "label": {
-            "fr": "Activité commerciale",
-            "en": "Business type",
-            "zh": "商业类型"
-          },
-          "value": {
-            "fr": "Hôtel",
-            "en": "Hotel",
-            "zh": "酒店"
-          }
-        },
-        {
-          "label": {
-            "fr": "Superficie commerciale publiée",
-            "en": "Published commercial area",
-            "zh": "源页商业面积"
-          },
-          "value": {
-            "fr": "55 555 pi²; à confirmer",
-            "en": "55,555 sq. ft.; to be confirmed",
-            "zh": "55,555平方英尺，待确认"
-          }
-        },
-        {
-          "label": {
-            "fr": "Eau et égouts",
-            "en": "Water and sewer",
-            "zh": "供水与排污"
-          },
-          "value": {
-            "fr": "Aqueduc et égouts municipaux",
-            "en": "Municipal water and sewer",
-            "zh": "市政供水及排污"
-          }
-        },
-        {
-          "label": {
-            "fr": "Forme de transaction annoncée",
-            "en": "Listed transaction structure",
-            "zh": "挂牌交易形式"
-          },
-          "value": {
-            "fr": "Transfert d’actions; modalités à confirmer",
-            "en": "Share transfer; details to confirm",
-            "zh": "股份转让，具体条款待确认"
-          }
-        }
-      ],
-      "illustrative": true,
-      "copy": {
-        "fr": {
-          "short": "Hôtel à vendre à Saint-Sauveur, dans les Laurentides, à usage commercial et dont l’année de construction indiquée est 2003.",
-          "description": "Hôtel à vendre à Saint-Sauveur, dans les Laurentides, à usage commercial et dont l’année de construction indiquée est 2003. La fiche détaillée du courtier précise l’aqueduc et les égouts municipaux ainsi qu’un transfert d’actions. L’adresse et le nombre de chambres ne sont pas publiés. L’inventaire des chambres, les renseignements d’exploitation et les inclusions sont à confirmer auprès du courtier.",
-          "features": [
-            "Nombre de chambres: Non publié; à confirmer auprès du courtier",
-            "Construction: 2003",
-            "Activité commerciale: Hôtel",
-            "Superficie commerciale publiée: 55 555 pi²; à confirmer",
-            "Eau et égouts: Aqueduc et égouts municipaux"
-          ]
-        },
-        "en": {
-          "short": "Hotel offering in Saint-Sauveur, in the Laurentides, with commercial use and a listed construction year of 2003.",
-          "description": "Hotel offering in Saint-Sauveur, in the Laurentides, with commercial use and a listed construction year of 2003. The broker’s detailed listing specifies municipal water and sewer and describes a share transfer. The address and guest-room count are not published. Ask the broker to confirm the room inventory, operating information and transaction inclusions.",
-          "features": [
-            "Guest-room count: Not published; confirm with the broker",
-            "Year built: 2003",
-            "Business type: Hotel",
-            "Published commercial area: 55,555 sq. ft.; to be confirmed",
-            "Water and sewer: Municipal water and sewer"
-          ]
-        },
-        "zh": {
-          "short": "Saint-Sauveur 酒店项目，位于 Laurentides 地区，用途为商业，挂牌建造年份为 2003 年。",
-          "description": "Saint-Sauveur 酒店项目，位于 Laurentides 地区，用途为商业，挂牌建造年份为 2003 年。经纪详细挂牌注明市政供水及排污，交易形式为股份转让。具体地址和客房数量未公开；客房清单、经营资料及交易包含项目需向经纪确认。",
-          "features": [
-            "客房数量: 未公开，待经纪确认",
-            "建造年份: 2003",
-            "商业类型: 酒店",
-            "源页商业面积: 55,555平方英尺，待确认",
-            "供水与排污: 市政供水及排污"
           ]
         }
       },
