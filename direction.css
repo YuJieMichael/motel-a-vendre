@@ -232,3 +232,16 @@ html{scroll-padding-top:112px}
 .home-free-promo-cta{flex-shrink:0;display:inline-flex;gap:6px;color:var(--brass);font-weight:650;white-space:nowrap}
 .home-free-promo:hover .home-free-promo-cta{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.home-free-promo{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;border-radius:12px;padding:10px 12px;font-size:13px}.home-free-promo-text{grid-column:1/-1;grid-row:2}.home-free-promo-cta{grid-column:2;grid-row:1;justify-self:start}}
+
+/* Keep supplemental property facts behind a native, keyboard-accessible disclosure. */
+.property-details-fold{border-block:1px solid var(--line);margin-block:1.5rem}
+.property-details-fold>summary{cursor:pointer;min-height:48px;box-sizing:border-box;padding:16px 0;font-size:1rem;line-height:1.5}
+.property-details-fold>summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.property-details-body{padding-bottom:1.25rem;min-width:0}
+.property-details-body .published-facts{margin-top:0}
+.property-details-body .published-facts>div:first-child{border-top:0}
+.property-details-body dt{font-size:.875rem}
+.property-full-description{padding-top:1.25rem}
+.property-full-description h3{font-size:1rem;margin-bottom:.75rem}
+.property-full-description p{font-size:1rem;line-height:1.8;white-space:pre-line;color:var(--muted)}
+.property-page .photo-attribution{font-size:.875rem;line-height:1.65}
