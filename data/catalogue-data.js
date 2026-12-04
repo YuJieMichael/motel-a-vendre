@@ -119,30 +119,6 @@ const MAV_CATALOGUE = {
         },
         {
           "label": {
-            "fr": "Évaluation municipale (2026)",
-            "en": "Municipal assessment (2026)",
-            "zh": "市政估值 (2026)"
-          },
-          "value": {
-            "fr": "Terrain: 280 000 $; Bâtiment: 657 300 $; Total: 937 300 $",
-            "en": "Lot: $280,000; Building: $657,300; Total: $937,300",
-            "zh": "土地：280 000 加元；建筑：657 300 加元；合计：937 300 加元"
-          }
-        },
-        {
-          "label": {
-            "fr": "Taxes annuelles",
-            "en": "Annual taxes",
-            "zh": "年度税费"
-          },
-          "value": {
-            "fr": "Municipales (2026): 13 941 $; Scolaires (2025): 697 $; Total: 14 638 $",
-            "en": "Municipal (2026): $13,941; School (2025): $697; Total: $14,638",
-            "zh": "市政税 (2026)：13 941 加元；学校税 (2025)：697 加元；合计：14 638 加元"
-          }
-        },
-        {
-          "label": {
             "fr": "Inclusions",
             "en": "Inclusions",
             "zh": "包含项目"
@@ -170,7 +146,7 @@ const MAV_CATALOGUE = {
       "copy": {
         "fr": {
           "short": "Motel établi à Laurier-Station, près de la sortie de l’autoroute 20, entre Québec et Lévis.",
-          "description": "Motel établi à Laurier-Station, près de la sortie de l’autoroute 20, entre Québec et Lévis. L’emplacement donne une bonne visibilité routière et accès aux restaurants, services et axes de Chaudière-Appalaches. Environ 17 chambres sont annoncées, avec un grand stationnement et une clientèle établie. Le nombre exact de chambres et de places doit être confirmé.\n\nConstruit en 1986, le bâtiment affiche une superficie commerciale de 6 954 pi² sur un terrain de 53 392 pi². La vente annoncée porte sur 100 % des actions de Motel Rayalco Inc.; les exclusions suivent une liste distincte. L’activité peut convenir à un propriétaire-exploitant ou à un investisseur souhaitant étudier des améliorations d’exploitation. Aucun revenu futur n’est garanti.\n\nLes données financières et documents complémentaires sont disponibles sur demande après signature d’une entente de confidentialité. L’évaluation municipale et les taxes publiques apparaissent dans les paramètres ci-dessous.",
+          "description": "Motel établi à Laurier-Station, près de la sortie de l’autoroute 20, entre Québec et Lévis. L’emplacement donne une bonne visibilité routière et accès aux restaurants, services et axes de Chaudière-Appalaches. Environ 17 chambres sont annoncées, avec un grand stationnement et une clientèle établie. Le nombre exact de chambres et de places doit être confirmé.\n\nConstruit en 1986, le bâtiment affiche une superficie commerciale de 6 954 pi² sur un terrain de 53 392 pi². La vente annoncée porte sur 100 % des actions de Motel Rayalco Inc.; les exclusions suivent une liste distincte. L’activité peut convenir à un propriétaire-exploitant ou à un investisseur souhaitant étudier des améliorations d’exploitation. Aucun revenu futur n’est garanti.\n\nLes données financières et documents complémentaires sont disponibles sur demande après signature d’une entente de confidentialité.",
           "features": [
             "Construction: 1986",
             "Superficie commerciale: 6 954 pi²",
@@ -181,7 +157,7 @@ const MAV_CATALOGUE = {
         },
         "en": {
           "short": "Established motel in Laurier-Station near the Autoroute 20 exit, between Québec City and Lévis.",
-          "description": "Established motel in Laurier-Station near the Autoroute 20 exit, between Québec City and Lévis. Its roadside location provides visibility and access to restaurants, services and the Chaudière-Appalaches road network. Approximately 17 guest rooms, ample parking and an established customer base are advertised. Confirm the exact room and parking counts.\n\nBuilt in 1986, it has a published commercial area of 6,954 sq. ft. on a 53,392 sq. ft. lot. The offering includes 100% of the shares in Motel Rayalco Inc.; exclusions are covered by a separate list. An owner-operator or investor may examine operating improvements, with no guarantee of future revenue.\n\nFinancial information and supporting records are available on request following a signed confidentiality agreement. Published municipal assessment and taxes are detailed below.",
+          "description": "Established motel in Laurier-Station near the Autoroute 20 exit, between Québec City and Lévis. Its roadside location provides visibility and access to restaurants, services and the Chaudière-Appalaches road network. Approximately 17 guest rooms, ample parking and an established customer base are advertised. Confirm the exact room and parking counts.\n\nBuilt in 1986, it has a published commercial area of 6,954 sq. ft. on a 53,392 sq. ft. lot. The offering includes 100% of the shares in Motel Rayalco Inc.; exclusions are covered by a separate list. An owner-operator or investor may examine operating improvements, with no guarantee of future revenue.\n\nFinancial information and supporting records are available on request following a signed confidentiality agreement.",
           "features": [
             "Year built: 1986",
             "Commercial area: 6,954 sq. ft.",
@@ -192,7 +168,7 @@ const MAV_CATALOGUE = {
         },
         "zh": {
           "short": "Laurier-Station成熟汽车旅馆，邻近20号高速出口，位于魁北克市与Lévis之间，路边可见度好，可方便连接Chaudière-Appalaches区域公路、餐厅和日常服务。",
-          "description": "Laurier-Station成熟汽车旅馆，邻近20号高速出口，位于魁北克市与Lévis之间，路边可见度好，可方便连接Chaudière-Appalaches区域公路、餐厅和日常服务。原介绍称约17间客房，带大型停车场及稳定客群；准确房间数与车位数需确认。\n\n1986年建，公开商业面积6,954平方英尺，土地53,392平方英尺。出售内容为Motel Rayalco Inc.公司100%股权，不包含项目另有清单。适合业主自营或投资者研究运营优化，但不保证未来收入。\n\n财务及补充资料需签署保密协议后索取。公开市政估值和税费列于下方。",
+          "description": "Laurier-Station成熟汽车旅馆，邻近20号高速出口，位于魁北克市与Lévis之间，路边可见度好，可方便连接Chaudière-Appalaches区域公路、餐厅和日常服务。原介绍称约17间客房，带大型停车场及稳定客群；准确房间数与车位数需确认。\n\n1986年建，公开商业面积6,954平方英尺，土地53,392平方英尺。出售内容为Motel Rayalco Inc.公司100%股权，不包含项目另有清单。适合业主自营或投资者研究运营优化，但不保证未来收入。\n\n财务及补充资料需签署保密协议后索取。",
           "features": [
             "建造年份: 1986",
             "商业面积: 6,954平方英尺",
@@ -379,30 +355,6 @@ const MAV_CATALOGUE = {
         },
         {
           "label": {
-            "fr": "Évaluation municipale (2025)",
-            "en": "Municipal assessment (2025)",
-            "zh": "市政估值 (2025)"
-          },
-          "value": {
-            "fr": "Montants symboliques dans la fiche source; montants réels à confirmer.",
-            "en": "The source displays placeholder amounts; confirm actual figures.",
-            "zh": "原页面为象征性占位金额，实际数额待确认。"
-          }
-        },
-        {
-          "label": {
-            "fr": "Taxes annuelles",
-            "en": "Annual taxes",
-            "zh": "年度税费"
-          },
-          "value": {
-            "fr": "Montants symboliques dans la fiche source; montants réels à confirmer.",
-            "en": "The source displays placeholder amounts; confirm actual figures.",
-            "zh": "原页面为象征性占位金额，实际数额待确认。"
-          }
-        },
-        {
-          "label": {
             "fr": "Inclusions",
             "en": "Inclusions",
             "zh": "包含项目"
@@ -430,7 +382,7 @@ const MAV_CATALOGUE = {
       "copy": {
         "fr": {
           "short": "Hôtel de 82 chambres à Québec, dans La Cité-Limoilou, offert à 12 500 000 $ CA.",
-          "description": "Hôtel de 82 chambres à Québec, dans La Cité-Limoilou, offert à 12 500 000 $ CA. L’établissement comprend deux bars équipés de quinze appareils de vidéo poker, une piscine intérieure et deux salles de banquet. L’adresse détaillée et l’année de construction ne sont pas publiées.\n\nLa vente est présentée comme un transfert d’actions. Une liste d’exclusions doit être fournie après acceptation de l’offre. Les détails d’exploitation, autorisations et documents financiers sont à confirmer auprès de l’équipe. Les évaluations et taxes rendues publiques sont détaillées ci-dessous; aucune projection de rendement n’est annoncée.",
+          "description": "Hôtel de 82 chambres à Québec, dans La Cité-Limoilou, offert à 12 500 000 $ CA. L’établissement comprend deux bars équipés de quinze appareils de vidéo poker, une piscine intérieure et deux salles de banquet. L’adresse détaillée et l’année de construction ne sont pas publiées.\n\nLa vente est présentée comme un transfert d’actions. Une liste d’exclusions doit être fournie après acceptation de l’offre. Les détails d’exploitation, autorisations et documents financiers sont à confirmer auprès de l’équipe.",
           "features": [
             "Construction: Non précisée",
             "Activité commerciale: Hôtel",
@@ -440,7 +392,7 @@ const MAV_CATALOGUE = {
         },
         "en": {
           "short": "An 82-room hotel offering in Québec City’s La Cité-Limoilou at CAD $12,500,000.",
-          "description": "An 82-room hotel offering in Québec City’s La Cité-Limoilou at CAD $12,500,000. Advertised facilities are two bars with fifteen video-poker machines, an indoor pool and two banquet rooms. The exact address and construction year are unpublished.\n\nThe offering is described as a share transfer, with an exclusion list to be supplied after an offer is accepted. Confirm operations, permits and financial records with the team. Public assessment and taxes appear below; no projected investment return is represented.",
+          "description": "An 82-room hotel offering in Québec City’s La Cité-Limoilou at CAD $12,500,000. Advertised facilities are two bars with fifteen video-poker machines, an indoor pool and two banquet rooms. The exact address and construction year are unpublished.\n\nThe offering is described as a share transfer, with an exclusion list to be supplied after an offer is accepted. Confirm operations, permits and financial records with the team.",
           "features": [
             "Year built: Not specified",
             "Business type: Hotel",
@@ -450,7 +402,7 @@ const MAV_CATALOGUE = {
         },
         "zh": {
           "short": "魁北克市La Cité-Limoilou酒店项目，82间客房，要价1,250万加元。",
-          "description": "魁北克市La Cité-Limoilou酒店项目，82间客房，要价1,250万加元。公开配套包括2间酒吧、15台视频扑克机、室内泳池及2间宴会厅。详细地址和建造年份未公开。\n\n交易注明股权转让，卖方将在报价获接受后提供不包含项目清单。经营、许可及财务文件须向团队确认。公开估值和税费见下方，不作收益预测。",
+          "description": "魁北克市La Cité-Limoilou酒店项目，82间客房，要价1,250万加元。公开配套包括2间酒吧、15台视频扑克机、室内泳池及2间宴会厅。详细地址和建造年份未公开。\n\n交易注明股权转让，卖方将在报价获接受后提供不包含项目清单。经营、许可及财务文件须向团队确认。",
           "features": [
             "建造年份: 未提供",
             "商业类型: 酒店",
@@ -563,30 +515,6 @@ const MAV_CATALOGUE = {
         },
         {
           "label": {
-            "fr": "Évaluation municipale (2025)",
-            "en": "Municipal assessment (2025)",
-            "zh": "市政估值 (2025)"
-          },
-          "value": {
-            "fr": "Terrain: 831 600 $; Bâtiment: 2 558 800 $; Total: 3 390 400 $",
-            "en": "Lot: $831,600; Building: $2,558,800; Total: $3,390,400",
-            "zh": "土地：831 600 加元；建筑：2 558 800 加元；合计：3 390 400 加元"
-          }
-        },
-        {
-          "label": {
-            "fr": "Taxes annuelles",
-            "en": "Annual taxes",
-            "zh": "年度税费"
-          },
-          "value": {
-            "fr": "Municipales (2025): 62 338 $; Scolaires (2025): 2 409 $; Total: 64 747 $",
-            "en": "Municipal (2025): $62,338; School (2025): $2,409; Total: $64,747",
-            "zh": "市政税 (2025)：62 338 加元；学校税 (2025)：2 409 加元；合计：64 747 加元"
-          }
-        },
-        {
-          "label": {
             "fr": "Inclusions",
             "en": "Inclusions",
             "zh": "包含项目"
@@ -614,7 +542,7 @@ const MAV_CATALOGUE = {
       "copy": {
         "fr": {
           "short": "Hôtel à Saint-Sauveur, offert à 4 890 000 $ CA, avec adresse précise non publiée.",
-          "description": "Hôtel à Saint-Sauveur, offert à 4 890 000 $ CA, avec adresse précise non publiée. La fiche indique un usage commercial, une construction de 2003 et une unité commerciale. Le nombre de chambres est à confirmer. La superficie commerciale affichée de 55 555 pi² est une donnée à confirmer, non une superficie vérifiée.\n\nLa structure de transaction annoncée est un transfert d’actions. Le vendeur doit fournir la liste des éléments inclus après acceptation d’une offre; les modalités exactes sont à examiner dans les documents. Le dossier existant mentionne l’aqueduc et les égouts municipaux. Les chiffres d’évaluation et de taxes accessibles publiquement sont repris ci-dessous. Les autres renseignements et données d’exploitation sont à demander à l’équipe.",
+          "description": "Hôtel à Saint-Sauveur, offert à 4 890 000 $ CA, avec adresse précise non publiée. La fiche indique un usage commercial, une construction de 2003 et une unité commerciale. Le nombre de chambres est à confirmer. La superficie commerciale affichée de 55 555 pi² est une donnée à confirmer, non une superficie vérifiée.\n\nLa structure de transaction annoncée est un transfert d’actions. Le vendeur doit fournir la liste des éléments inclus après acceptation d’une offre; les modalités exactes sont à examiner dans les documents. Le dossier existant mentionne l’aqueduc et les égouts municipaux. Les autres renseignements et données d’exploitation sont à demander à l’équipe.",
           "features": [
             "Nombre de chambres: Non publié; à confirmer auprès du courtier",
             "Construction: 2003",
@@ -625,7 +553,7 @@ const MAV_CATALOGUE = {
         },
         "en": {
           "short": "Hotel offering in Saint-Sauveur at CAD $4,890,000; the precise address is not published.",
-          "description": "Hotel offering in Saint-Sauveur at CAD $4,890,000; the precise address is not published. The source identifies commercial use, construction in 2003 and one commercial unit. The guest-room count is to be confirmed. Its displayed 55,555 sq. ft. commercial area requires confirmation and is not a verified measurement.\n\nThe stated transaction structure is a share transfer. The seller will provide a list of included items following acceptance of an offer; confirm the exact terms in the documents. Existing file information notes municipal water and sewer services. Public assessment and tax figures appear below. Request other property and operating information from the team.",
+          "description": "Hotel offering in Saint-Sauveur at CAD $4,890,000; the precise address is not published. The source identifies commercial use, construction in 2003 and one commercial unit. The guest-room count is to be confirmed. Its displayed 55,555 sq. ft. commercial area requires confirmation and is not a verified measurement.\n\nThe stated transaction structure is a share transfer. The seller will provide a list of included items following acceptance of an offer; confirm the exact terms in the documents. Existing file information notes municipal water and sewer services. Request other property and operating information from the team.",
           "features": [
             "Guest-room count: Not published; confirm with the broker",
             "Year built: 2003",
@@ -636,7 +564,7 @@ const MAV_CATALOGUE = {
         },
         "zh": {
           "short": "Saint-Sauveur酒店项目，要价489万加元，具体地址不公开。",
-          "description": "Saint-Sauveur酒店项目，要价489万加元，具体地址不公开。公开页面列为商业用途、2003年建筑、1个商业单元，客房数待确认。页面显示的55,555平方英尺商业面积尚需核实，不应当作已验证的实测面积。\n\n交易形式注明股权转让，卖方将在接受报价后提供包含项目清单，具体范围以文件为准。现有资料记载市政供水和排污。公开市政估值和税费见下方，其他物业及经营资料请向团队索取。",
+          "description": "Saint-Sauveur酒店项目，要价489万加元，具体地址不公开。公开页面列为商业用途、2003年建筑、1个商业单元，客房数待确认。页面显示的55,555平方英尺商业面积尚需核实，不应当作已验证的实测面积。\n\n交易形式注明股权转让，卖方将在接受报价后提供包含项目清单，具体范围以文件为准。现有资料记载市政供水和排污。",
           "features": [
             "客房数量: 未公开，待经纪确认",
             "建造年份: 2003",
@@ -750,30 +678,6 @@ const MAV_CATALOGUE = {
         },
         {
           "label": {
-            "fr": "Évaluation municipale (2022)",
-            "en": "Municipal assessment (2022)",
-            "zh": "市政估值 (2022)"
-          },
-          "value": {
-            "fr": "Terrain: 311 600 $; Bâtiment: 669 400 $; Total: 981 000 $",
-            "en": "Lot: $311,600; Building: $669,400; Total: $981,000",
-            "zh": "土地：311 600 加元；建筑：669 400 加元；合计：981 000 加元"
-          }
-        },
-        {
-          "label": {
-            "fr": "Taxes annuelles",
-            "en": "Annual taxes",
-            "zh": "年度税费"
-          },
-          "value": {
-            "fr": "Municipales (2026): 17 752 $; Scolaires (2026): 755 $; Total: 18 507 $",
-            "en": "Municipal (2026): $17,752; School (2026): $755; Total: $18,507",
-            "zh": "市政税 (2026)：17 752 加元；学校税 (2026)：755 加元；合计：18 507 加元"
-          }
-        },
-        {
-          "label": {
             "fr": "Inclusions",
             "en": "Inclusions",
             "zh": "包含项目"
@@ -801,7 +705,7 @@ const MAV_CATALOGUE = {
       "copy": {
         "fr": {
           "short": "Commerce de motel à Sainte-Adèle, offert à 1 590 000 $ CA.",
-          "description": "Commerce de motel à Sainte-Adèle, offert à 1 590 000 $ CA. Le nombre de chambres est à confirmer auprès de l’équipe. La transaction indiquée porte sur 100 % de l’entreprise; les effets personnels sont exclus.\n\nLes renseignements déjà vérifiés au dossier mentionnent un bâtiment de 1959, un terrain de 45 000 pi², des plinthes électriques, l’aqueduc et les égouts municipaux. L’adresse précise demeure non publiée sur cette plateforme. Les chiffres d’évaluation et de taxes accessibles publiquement sont détaillés ci-dessous. Le nombre de chambres, l’exploitation et les documents financiers sont à confirmer auprès de l’équipe.",
+          "description": "Commerce de motel à Sainte-Adèle, offert à 1 590 000 $ CA. Le nombre de chambres est à confirmer auprès de l’équipe. La transaction indiquée porte sur 100 % de l’entreprise; les effets personnels sont exclus.\n\nLes renseignements déjà vérifiés au dossier mentionnent un bâtiment de 1959, un terrain de 45 000 pi², des plinthes électriques, l’aqueduc et les égouts municipaux. L’adresse précise demeure non publiée sur cette plateforme. Le nombre de chambres, l’exploitation et les documents financiers sont à confirmer auprès de l’équipe.",
           "features": [
             "Nombre de chambres: Non publié; à confirmer auprès du courtier",
             "Activité commerciale: Motel",
@@ -812,7 +716,7 @@ const MAV_CATALOGUE = {
         },
         "en": {
           "short": "Motel business offered in Sainte-Adèle for CAD $1,590,000.",
-          "description": "Motel business offered in Sainte-Adèle for CAD $1,590,000. Confirm the guest-room count with the team. The stated transaction includes 100% of the business and excludes personal belongings.\n\nPreviously verified file information identifies a 1959 building, a 45,000 sq. ft. lot, electric baseboard heating and municipal water and sewer services. This platform does not publish an exact address. Public assessment and tax figures appear below. Confirm room count, operations and financial documents with the team.",
+          "description": "Motel business offered in Sainte-Adèle for CAD $1,590,000. Confirm the guest-room count with the team. The stated transaction includes 100% of the business and excludes personal belongings.\n\nPreviously verified file information identifies a 1959 building, a 45,000 sq. ft. lot, electric baseboard heating and municipal water and sewer services. This platform does not publish an exact address. Confirm room count, operations and financial documents with the team.",
           "features": [
             "Guest-room count: Not published; confirm with the broker",
             "Business type: Motel",
@@ -823,7 +727,7 @@ const MAV_CATALOGUE = {
         },
         "zh": {
           "short": "Sainte-Adèle汽车旅馆业务，要价159万加元。",
-          "description": "Sainte-Adèle汽车旅馆业务，要价159万加元。客房数量需向团队确认，交易范围注明为企业100%，个人物品不含在内。\n\n现有已核实资料记载：1959年建筑、土地45,000平方英尺、电踢脚线供暖、市政供水及排污。本平台继续不公开准确地址。公开市政估值和税费列于下方；客房数、运营及财务文件需进一步向团队确认。",
+          "description": "Sainte-Adèle汽车旅馆业务，要价159万加元。客房数量需向团队确认，交易范围注明为企业100%，个人物品不含在内。\n\n现有已核实资料记载：1959年建筑、土地45,000平方英尺、电踢脚线供暖、市政供水及排污。本平台继续不公开准确地址。",
           "features": [
             "客房数量: 未公开，待经纪确认",
             "商业类型: 汽车旅馆",

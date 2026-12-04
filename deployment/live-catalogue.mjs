@@ -14,7 +14,7 @@ export function catalogueFromListings(rows,now=new Date()){
  }
  const catalogue=Core.validateCatalogue({schemaVersion:1,mode:'main-snapshot',updatedAt:now.toISOString(),items});
  catalogue.items.sort((a,b)=>b.photos.length-a.photos.length);
- return catalogue;
+ return Core.publicCatalogue(catalogue);
 }
 
 export async function loadCatalogue(site,fallback,{db,now=()=>new Date()}={}){
@@ -27,7 +27,7 @@ export async function loadCatalogue(site,fallback,{db,now=()=>new Date()}={}){
   return {catalogue,status:'live'};
  }catch(error){
   console.warn('Listings unavailable:',String(error?.message||'read failed').slice(0,140));
-  return memory.catalogue?{catalogue:memory.catalogue,status:'stale'}:{catalogue:fallback,status:'fallback'};
+  return memory.catalogue?{catalogue:memory.catalogue,status:'stale'}:{catalogue:Core.publicCatalogue(fallback),status:'fallback'};
  }
 }
 
