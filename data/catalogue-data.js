@@ -2,7 +2,7 @@
 const MAV_CATALOGUE = {
   "schemaVersion": 1,
   "mode": "main-snapshot",
-  "updatedAt": "2026-12-02T15:19:13.254Z",
+  "updatedAt": "2026-12-08T15:17:39.000Z",
   "source": "motelavendre.ca",
   "items": [
     {
@@ -734,6 +734,131 @@ const MAV_CATALOGUE = {
             "供水与排污: 市政供水及排污",
             "建造年份: 1959",
             "土地面积: 45,000 平方英尺"
+          ]
+        }
+      },
+      "real": true
+    },
+    {
+      "id": "mav-200001",
+      "reference": "200001",
+      "name": "Motel — Sherbrooke",
+      "names": {
+        "fr": "Motel — Sherbrooke",
+        "en": "Motel — Sherbrooke",
+        "zh": "Sherbrooke 汽车旅馆"
+      },
+      "city": "Sherbrooke (Brompton/Rock Forest/Saint-Élie/Deauville)",
+      "region": "Estrie",
+      "type": "motel",
+      "price": 2290000,
+      "rooms": null,
+      "roomsText": {
+        "fr": "",
+        "en": "",
+        "zh": ""
+      },
+      "acres": null,
+      "parking": null,
+      "tenure": null,
+      "season": "unknown",
+      "image": "assets/property-unavailable.svg",
+      "photos": [],
+      "facts": [
+        {
+          "label": {
+            "fr": "Utilisation de la propriété",
+            "en": "Property use",
+            "zh": "物业用途"
+          },
+          "value": {
+            "fr": "Commerciale",
+            "en": "Commercial",
+            "zh": "商业"
+          }
+        },
+        {
+          "label": {
+            "fr": "Activité commerciale",
+            "en": "Business type",
+            "zh": "商业类型"
+          },
+          "value": {
+            "fr": "Motel",
+            "en": "Motel",
+            "zh": "汽车旅馆"
+          }
+        },
+        {
+          "label": {
+            "fr": "Contenu annoncé de l’offre",
+            "en": "Advertised offering",
+            "zh": "挂牌内容"
+          },
+          "value": {
+            "fr": "100 % de la compagnie 9356-0902 Québec inc.; structure juridique à confirmer",
+            "en": "100% of the company 9356-0902 Québec inc.; legal structure to be confirmed",
+            "zh": "9356-0902 Québec inc.公司100%；具体法律结构待确认"
+          }
+        },
+        {
+          "label": {
+            "fr": "Biens annoncés dans l’offre",
+            "en": "Assets advertised in the offering",
+            "zh": "挂牌列出的项目"
+          },
+          "value": {
+            "fr": "Terrain, bâtiments, commerce de motel et équipement d’exploitation; inventaire à confirmer",
+            "en": "Land, buildings, motel business and operating equipment; inventory to be confirmed",
+            "zh": "土地、建筑、汽车旅馆业务及经营设备；具体清单待确认"
+          }
+        },
+        {
+          "label": {
+            "fr": "Exclusions",
+            "en": "Exclusions",
+            "zh": "不包含项目"
+          },
+          "value": {
+            "fr": "Effets personnels",
+            "en": "Personal belongings",
+            "zh": "个人物品"
+          }
+        }
+      ],
+      "illustrative": false,
+      "copy": {
+        "fr": {
+          "short": "Motel à vendre à Sherbrooke, en Estrie, offert à 2 290 000 $ CA.",
+          "description": "Motel à vendre à Sherbrooke (Brompton/Rock Forest/Saint-Élie/Deauville), dans la région de l’Estrie. Le prix demandé est de 2 290 000 $ CA.\n\nLa fiche annonce 100 % de la compagnie 9356-0902 Québec inc., avec le terrain, les bâtiments, le commerce de motel et l’équipement nécessaire à son exploitation. Les effets personnels sont exclus. La structure juridique de la transaction et l’inventaire des biens inclus sont à confirmer dans les documents de vente.\n\nL’adresse précise et le nombre de chambres ne sont pas publiés. L’année de construction et les superficies restent à confirmer. Communiquez avec l’équipe pour obtenir les documents de vente et convenir d’une visite.",
+          "features": [
+            "Activité commerciale : motel",
+            "Offre annoncée : 100 % de la compagnie 9356-0902 Québec inc.",
+            "Terrain, bâtiments, commerce et équipement d’exploitation annoncés",
+            "Effets personnels exclus",
+            "Structure juridique et inventaire à confirmer"
+          ]
+        },
+        "en": {
+          "short": "Motel for sale in Sherbrooke, Estrie, with an asking price of CAD $2,290,000.",
+          "description": "Motel for sale in Sherbrooke (Brompton/Rock Forest/Saint-Élie/Deauville), in the Estrie region. The asking price is CAD $2,290,000.\n\nThe listing advertises 100% of the company 9356-0902 Québec inc., together with the land, buildings, motel business and equipment required to operate it. Personal belongings are excluded. The legal structure of the transaction and inventory of included assets must be confirmed in the sale documents.\n\nThe exact address and guest-room count are not published. The construction year and property areas remain to be confirmed. Contact the team for sale documents and to arrange a visit.",
+          "features": [
+            "Business type: motel",
+            "Advertised offering: 100% of the company 9356-0902 Québec inc.",
+            "Land, buildings, business and operating equipment advertised",
+            "Personal belongings excluded",
+            "Legal structure and inventory to be confirmed"
+          ]
+        },
+        "zh": {
+          "short": "Sherbrooke 汽车旅馆出售，位于 Estrie 地区，要价229万加元。",
+          "description": "Sherbrooke（Brompton/Rock Forest/Saint-Élie/Deauville）汽车旅馆出售，位于 Estrie 地区，要价229万加元。\n\n挂牌内容注明：9356-0902 Québec inc.公司100%，并列有土地、建筑、汽车旅馆业务及经营所需设备；个人物品不包含在内。具体交易法律结构及所含资产清单须以交易文件确认。\n\n详细地址与客房数量未公开，建造年份及面积尚待确认。可联系团队索取交易资料并安排看房。",
+          "features": [
+            "商业类型：汽车旅馆",
+            "挂牌内容：9356-0902 Québec inc.公司100%",
+            "列有土地、建筑、业务及经营所需设备",
+            "不包含个人物品",
+            "交易法律结构及资产清单待确认"
           ]
         }
       },

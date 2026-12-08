@@ -63,6 +63,13 @@
     "reference": "100013"
   },
   {
+    "file": "fr/proprietes/200001/index.html",
+    "route": "fr/proprietes/200001/",
+    "lang": "fr",
+    "kind": "property",
+    "reference": "200001"
+  },
+  {
     "file": "en/index.html",
     "route": "en/",
     "lang": "en",
@@ -119,6 +126,13 @@
     "reference": "100013"
   },
   {
+    "file": "en/proprietes/200001/index.html",
+    "route": "en/proprietes/200001/",
+    "lang": "en",
+    "kind": "property",
+    "reference": "200001"
+  },
+  {
     "file": "zh/index.html",
     "route": "zh/",
     "lang": "zh",
@@ -173,5 +187,12 @@
     "lang": "zh",
     "kind": "property",
     "reference": "100013"
+  },
+  {
+    "file": "zh/proprietes/200001/index.html",
+    "route": "zh/proprietes/200001/",
+    "lang": "zh",
+    "kind": "property",
+    "reference": "200001"
   }
 ]
