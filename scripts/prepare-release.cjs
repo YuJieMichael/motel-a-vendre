@@ -57,7 +57,7 @@ async function prepare({direct=false}={}){
   wrangler.d1_databases=[{binding:'ACCOUNTS',database_name:'motel-a-vendre-accounts',database_id:config.account.d1DatabaseId,migrations_dir:'../d1/migrations'}];
   // MAIL_FROM is public configuration; RESEND_API_KEY stays a Worker secret set in the dashboard.
   wrangler.vars={MAIL_FROM:config.account.mailFrom};
-  wrangler.triggers={crons:['17 13 * * *']};
+  wrangler.triggers={crons:['17 13 * * *','7 * * * *']};
  }
  fs.writeFileSync(path.join(release,'wrangler.jsonc'),JSON.stringify(wrangler,null,2)+'\n');
  function walk(dir,prefix=''){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(f=>f.isDirectory()?walk(path.join(dir,f.name),prefix+f.name+'/'):[prefix+f.name]);}

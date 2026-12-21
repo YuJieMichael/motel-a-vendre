@@ -161,6 +161,24 @@ test('free listings: reminder 7 days before, automatic expiry with one notice, r
  assert.equal(t.db.prepare("SELECT count(*) n FROM listings WHERE free_until IS NOT NULL AND reference<>?").get(ref).n,0);
 });
 
+test('expiry rechecks a renewed listing and never expires a non-free owner listing',async()=>{
+ const t=setup(),o=await t.owner();
+ const created=await o.call('POST','listings/save',form({photos:['assets/covers/100030.webp']}));
+ const ref=created.body.listing.reference;
+ await o.call('POST','listings/status',{reference:ref,revision:0,action:'publish'});
+ t.db.prepare('UPDATE listings SET free_until=1 WHERE reference=?').run(ref);
+ t.db.prepare("UPDATE listings SET free_until=1 WHERE reference='100013'").run();
+ const db=t.env.ACCOUNTS, batch=db.batch;
+ db.batch=async statements=>{
+  t.db.prepare('UPDATE listings SET free_until=? WHERE reference=?').run(Math.floor(Date.now()/1000)+86400,ref);
+  return batch(statements);
+ };
+ const result=await runListingLifecycle(t.env,{log:()=>{}});
+ assert.equal(result.expired,0);
+ assert.equal(t.db.prepare('SELECT status FROM listings WHERE reference=?').get(ref).status,'published');
+ assert.equal(t.db.prepare("SELECT status FROM listings WHERE reference='100013'").get().status,'published');
+ assert.equal(t.db.prepare("SELECT count(*) n FROM staff_audit WHERE action='listing_expire'").get().n,0);
+});
 test('visit counts are stored as bounded aggregates and shown to staff',async()=>{
  const t=setup(),o=await t.owner();
  const hit=body=>recordEvent(new Request(ORIGIN+'/api/events',{method:'POST',body:JSON.stringify(body)}),t.env,{now:()=>Date.parse('2026-11-09T15:00:00Z')});
@@ -198,6 +216,26 @@ test('enquiries are stored in D1, emailed to the owner once, and triaged by staf
  assert.equal((await send(enquiry({requestId:'9f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b',email:'late@example.com'}))).status,429);
 });
 
+test('failed notification remains durable and retries with the same provider idempotency key',async()=>{
+ const t=setup();delete t.env.ACCOUNT_MAIL_LOG;t.env.RESEND_API_KEY='fixture';t.env.MAIL_FROM='fixture@example.invalid';
+ const attempts=[];
+ const intake=createEnquiryIntake({site,fetchImpl:async(_url,options)=>{
+  attempts.push({key:options.headers['Idempotency-Key'],body:options.body});
+  return new Response(null,{status:attempts.length===1?503:200});
+ }});
+ const input=enquiry();
+ const response=await intake(new Request(ORIGIN+'/api/enquiry',{method:'POST',headers:{origin:ORIGIN,'content-type':'application/json'},body:JSON.stringify(input)}),t.env,{catalogueLookup:()=>({city:'Québec',price:250000})});
+ assert.deepEqual(await response.json(),{ok:true,notificationPending:true});
+ assert.equal(t.db.prepare('SELECT notified_at FROM enquiries').get().notified_at,null);
+ assert.equal(await intake.retryPending(t.env),1);
+ assert.equal(attempts.length,2);
+ assert.deepEqual(attempts[0],attempts[1]);
+ assert.ok(t.db.prepare('SELECT notified_at FROM enquiries').get().notified_at);
+ assert.equal(await intake.retryPending(t.env),0);
+ assert.equal(await intake.health(t.env),true);
+ t.db.prepare('UPDATE enquiries SET notified_at=NULL,created_at=1').run();
+ assert.equal(await intake.health(t.env),false);
+});
 test('parseEnquiry mirrors the Supabase validation for hotel/motel enquiries',()=>{
  assert.equal(parseEnquiry(enquiry()).analyticsSource,'google');
  assert.throws(()=>parseEnquiry(enquiry({kind:'seller'})),'seller needs a service');

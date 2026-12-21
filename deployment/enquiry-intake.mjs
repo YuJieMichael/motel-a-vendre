@@ -38,10 +38,10 @@ export function createEnquiryIntake({ site, now = () => Date.now(), fetchImpl = 
   const sec = () => Math.floor(now() / 1000);
   const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
-  async function notify(env, row, listing) {
+  async function notify(env, row) {
     const owners = (await env.ACCOUNTS.prepare("SELECT email FROM staff_members WHERE role='owner' AND active=1").all()).results.map(r => r.email);
     if (!owners.length) return false;
-    const p = row.payload, kind = p.kind === 'seller' ? 'Vendeur / Seller / 卖家' : 'Acheteur / Buyer / 买家';
+    const p = JSON.parse(row.payload), listing = p.listingStatus === 'linked' ? {city:p.listingCity,price:Number(p.listingPrice)} : null, kind = p.kind === 'seller' ? 'Vendeur / Seller / 卖家' : 'Acheteur / Buyer / 买家';
     const lines = [`${kind} · ${p.language.toUpperCase()}`, p.listingReference ? `#${p.listingReference}${listing ? ' — ' + [listing.city, listing.price ? listing.price.toLocaleString('fr-CA') + ' $' : ''].filter(Boolean).join(' · ') : ''}\n${site.siteOrigin}/fr/proprietes/${p.listingReference}/` : 'Demande générale / General enquiry / 通用咨询', ''];
     for (const [k, label] of Object.entries(LABELS)) if (p[k]) lines.push(`${label}: ${p[k]}`);
     lines.push('', `${site.siteOrigin}/admin/#enquiries`);
@@ -49,13 +49,13 @@ export function createEnquiryIntake({ site, now = () => Date.now(), fetchImpl = 
     if (typeof env.ACCOUNT_MAIL_LOG === 'function') { env.ACCOUNT_MAIL_LOG(message); return true; }
     if (!env.RESEND_API_KEY || !env.MAIL_FROM) return false;
     try {
-      const r = await fetchImpl('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(10000), headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: env.MAIL_FROM, to: owners, reply_to: p.email, subject: message.subject, text: message.text }) });
+      const r = await fetchImpl('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(10000), headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': 'motel-enquiry/'+row.id }, body: JSON.stringify({ from: env.MAIL_FROM, to: owners, reply_to: p.email, subject: message.subject, text: message.text }) });
       return r.ok;
     } catch { return false; }
   }
 
   // catalogueLookup(reference) → the public listing, used for the email and the staff view.
-  return async function intake(request, env, { catalogueLookup = () => null, local = false } = {}) {
+  async function intake(request, env, { catalogueLookup = () => null, local = false } = {}) {
     const origin = request.headers.get('origin') || '';
     if (!local && origin !== site.siteOrigin) return reply(403, { error: 'forbidden' });
     if (request.method !== 'POST') return reply(405, { error: 'method' });
@@ -78,8 +78,37 @@ export function createEnquiryIntake({ site, now = () => Date.now(), fetchImpl = 
     if (listing) Object.assign(data, { listingStatus: 'linked', listingNumber: data.listingReference, listingCity: listing.city || '', listingPrice: listing.price ? String(listing.price) : '' });
     const inserted = await db.prepare('INSERT INTO enquiries(id,created_at,kind,language,email,listing_reference,payload) VALUES(?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(id) DO NOTHING RETURNING id')
       .bind(data.requestId.toLowerCase(), t, data.kind, data.language, data.email, data.listingReference, JSON.stringify(data)).first();
-    // A retried submission with the same requestId is accepted without a second email.
-    if (inserted && await notify(env, { payload: data }, listing)) await db.prepare('UPDATE enquiries SET notified_at=?1 WHERE id=?2').bind(t, inserted.id).run();
+    // Use the stored payload for the provider idempotency key, including on a later retry.
+    const row = await db.prepare('SELECT id,payload,notified_at,deleted_at FROM enquiries WHERE id=?1').bind(data.requestId.toLowerCase()).first();
+    if (!row || row.deleted_at !== null) return reply(409, {error:'conflict'});
+    if (inserted && !await deliver(env,row,t)) {
+      console.warn('Motel enquiry saved with a pending notification');
+      return reply(200, {ok:true,notificationPending:true});
+    }
     return reply(200, local ? { ok: true, preview: true } : { ok: true });
+  }
+
+  async function deliver(env,row,t) {
+    if (row.notified_at !== null) return true;
+    if (!await notify(env,row)) return false;
+    await env.ACCOUNTS.prepare('UPDATE enquiries SET notified_at=?1 WHERE id=?2 AND notified_at IS NULL').bind(t,row.id).run();
+    return true;
+  }
+
+  // Retry recent undelivered notifications without reopening reviewed or deleted enquiries.
+  intake.retryPending = async env => {
+    const t=sec();
+    const rows=(await env.ACCOUNTS.prepare("SELECT id,payload,notified_at FROM enquiries WHERE notified_at IS NULL AND deleted_at IS NULL AND review_status='pending' AND created_at>?1 ORDER BY created_at LIMIT 20").bind(t-23*3600).all()).results;
+    let pending=0;
+    for(const row of rows) if(!await deliver(env,row,t))pending++;
+    const stale=await env.ACCOUNTS.prepare("SELECT count(*) AS count FROM enquiries WHERE notified_at IS NULL AND deleted_at IS NULL AND review_status='pending' AND created_at<=?1").bind(t-23*3600).first();
+    if(pending||stale.count)throw Error(`${pending} recent and ${stale.count} older Motel enquiry notifications remain pending`);
+    return rows.length;
   };
+  intake.health = async env => {
+    if(!env?.ACCOUNTS || !env.RESEND_API_KEY || !env.MAIL_FROM)return false;
+    const stale=await env.ACCOUNTS.prepare("SELECT 1 AS pending FROM enquiries WHERE notified_at IS NULL AND deleted_at IS NULL AND review_status='pending' AND created_at<=?1 LIMIT 1").bind(sec()-2*3600).first();
+    return !stale;
+  };
+  return intake;
 }
