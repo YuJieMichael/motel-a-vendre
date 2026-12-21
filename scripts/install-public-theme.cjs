@@ -7,8 +7,10 @@ const asset=/^(?:[a-z0-9_][a-z0-9_.-]*\/)*[a-z0-9_][a-z0-9_.-]*\.(?:css|js|mjs|j
 
 function installPublicTheme(root,publicDir,release){
  const source=path.join(root,'public-theme');
- const {routes,assets,baseline,version}=JSON.parse(fs.readFileSync(path.join(source,'theme-manifest.json'),'utf8'));
- if(!/^[a-f0-9]{16}$/.test(version)||Object.keys(routes).length>220||assets.length>550)throw Error('Invalid public theme manifest');
+ const {routes,assets,baseline,version:themeVersion}=JSON.parse(fs.readFileSync(path.join(source,'theme-manifest.json'),'utf8'));
+ if(!/^[a-f0-9]{16}$/.test(themeVersion)||Object.keys(routes).length>220||assets.length>550)throw Error('Invalid public theme manifest');
+ const crypto=require('node:crypto');
+ const version=crypto.createHash('sha256').update(themeVersion).update(fs.readFileSync(path.join(root,'browser-compatibility.css'))).digest('hex').slice(0,16);
  function copy(name,target){
   const dest=path.join(publicDir,target);
   fs.mkdirSync(path.dirname(dest),{recursive:true});
@@ -17,7 +19,12 @@ function installPublicTheme(root,publicDir,release){
  for(const [route,metadata] of Object.entries(routes)){
   if(route!=='/'&&!home.test(route)&&!other.test(route))throw Error('Invalid public theme route '+route);
   if(!Array.isArray(metadata.hashes)||metadata.hashes.length>12||metadata.hashes.some(hash=>!/^[A-Za-z0-9+/]{43}=$/.test(hash)))throw Error('Invalid theme CSP metadata');
-  copy(route.slice(1)+'index.html','_theme'+route+'index.html');
+  const filename=route.slice(1)+'index.html';
+  const destination=path.join(publicDir,'_theme'+route+'index.html');
+  const markup=fs.readFileSync(path.join(source,filename),'utf8');
+  const stylesheet='<link rel="stylesheet" href="/browser-compatibility.css?v=20261221">';
+  fs.mkdirSync(path.dirname(destination),{recursive:true});
+  fs.writeFileSync(destination,markup.includes('/browser-compatibility.css')?markup:markup.replace('</head>',stylesheet+'</head>'));
  }
  for(const file of assets){
   if(!asset.test(file)||file.split('/').some(segment=>segment==='..')||/^(?:admin|data|api|_theme|assets\/(?:main|covers|listings))\//.test(file))throw Error('Invalid public theme asset '+file);

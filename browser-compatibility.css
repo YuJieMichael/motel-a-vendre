@@ -1,0 +1,302 @@
+/* Shared responsive compatibility for public pages, resources and account views.
+   Keep the user's browser zoom and default font preference; suppress only automatic
+   mobile text inflation. No platform-specific bridge or user-agent detection. */
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color-scheme: light;
+  --compat-viewport-height: 100vh;
+}
+html body {
+  font-size: 1rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@supports (height: 100dvh) {
+  html { --compat-viewport-height: 100dvh; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Intrinsic image widths and min-content widths must not expand page columns. */
+#root, main, .public-page-content, .marketplace-page,
+.static-property-content, .static-catalogue-content,
+.home-lifestyle-inner, .home-lifestyle-search, .home-search-form,
+.home-search-query, .catalogue-shell, .catalogue-results,
+.catalogue-sidebar, .property-detail, .detail-heading,
+.resource-story, .resources-hub, .resource-cards,
+.enquiry-shell, .enquiry-card, .auth-page, .auth-card,
+.publication-form, .faq-hub, .site-faq, .home-editorial-footer,
+.home-footer-shell, .home-footer-columns, .commercial-page,
+.commercial-content, .commercial-calculator {
+  min-width: 0;
+}
+main img, .resource-story img, .static-property-media img {
+  max-width: 100%;
+}
+.static-property-media, .static-property-media img {
+  max-width: 100%;
+}
+.static-property-media img { display: block; height: auto; }
+.resource-story, .static-property-content, .enquiry-card, .auth-card,
+.site-faq, .commercial-page, .home-editorial-footer {
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+#root h1, #root h2, #root h3, .section-heading > * {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Headings, cards and banners must accommodate longer translations and larger type. */
+.home-offer-announcement p, .site-update-notice, .section-heading,
+.home-search-filters, .home-search-modes, .specialized-links,
+.property-type-tabs, .results-controls, .detail-actions,
+.home-footer-bottom, .home-footer-socials, .home-footer-columns,
+.listing-tile-price, .listing-tile-facts, .property-final-contact {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.home-offer-announcement a, .site-update-notice a, .section-heading a,
+.home-collection-title, .home-collection-link,
+.home-search-modes button, .home-search-type button,
+.home-search-submit, .specialized-links a,
+.property-type-tabs a, .property-type-tabs button,
+.catalogue-cta, .property-viewing-link, .daycare-viewing-link,
+.enquiry-browse, .wide-cta, .auth-primary, .newsletter-submit {
+  white-space: normal;
+  min-width: 0;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.home-search-modes button, .home-search-submit, .specialized-links a,
+.catalogue-cta, .property-viewing-link, .daycare-viewing-link {
+  height: auto;
+  min-height: 44px;
+}
+.home-search-query input, .catalogue-location-quick input,
+.resource-filter input, .resource-filter select,
+.auth-card input:not([type="checkbox"]):not([type="radio"]),
+.auth-card select, .enquiry-card input:not([type="checkbox"]):not([type="radio"]),
+.enquiry-card select, .enquiry-card textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+fieldset, legend { min-width: 0; max-width: 100%; }
+legend { white-space: normal; }
+
+/* Keep the masthead layout, with tracks that grow when a wordmark or link wraps.
+   Fallback variables do not depend on :has(), for older embedded engines. */
+html { --public-utility-height: 54px; --public-nav-height: 54px; }
+html body #root .site-header.public-site-header {
+  box-sizing: border-box;
+  height: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+html body #root .site-header.public-site-header .nav-home {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.public-site-header .nav-home .nav-brand-name { white-space: normal; line-height: 1.12; }
+html body #root .site-header.public-site-header .main-nav,
+html body #root .site-header.public-site-header .header-actions {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  height: auto;
+}
+html body #root .site-header.public-site-header .main-nav > a,
+html body #root .site-header.public-site-header .main-nav summary,
+html body #root .site-header.public-site-header .header-login,
+html body #root .site-header.public-site-header .header-account-info,
+html body #root .site-header.public-site-header .header-logout {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html body #root .site-header.public-site-header .menu-button { flex-shrink: 0; }
+html body #root .site-header.public-site-header .language-switch { max-width: 100%; flex-wrap: wrap; }
+html body #root .site-header.public-site-header .public-nav-panel { min-width: 0; }
+.public-site-header .dock-search { min-width: 0; max-width: 100%; }
+html body #root .public-site-header .dock-search input,
+html body #root .public-site-header .dock-search select,
+html body #root .public-site-header .dock-search button {
+  height: auto;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+}
+html body #root .public-site-header .dock-search input,
+html body #root .public-site-header .dock-search select { font-size: 1rem; }
+html body #root .public-site-header .dock-search button { flex-shrink: 0; }
+@media (min-width: 901px) and (max-width: 1239px) {
+  html body #root .site-header.public-site-header {
+    grid-template-rows: minmax(54px,auto) minmax(54px,auto);
+    grid-template-columns: minmax(0,1fr) auto;
+  }
+  html body #root .site-header.public-site-header .main-nav { grid-area: 2 / 1; }
+  html body #root .site-header.public-site-header .dock-search { grid-area: 2 / 2; }
+  #root .public-site-header .resources-menu .resources-dropdown {
+    left: 0;
+    right: auto;
+    width: min(16rem, 48vw);
+  }
+}
+@media (min-width: 1240px) {
+  html { --public-utility-height: 0px; --public-nav-height: 76px; }
+  html body #root .site-header.public-site-header {
+    grid-template-rows: minmax(76px,auto);
+    grid-template-columns: minmax(0,1fr) minmax(0,auto) minmax(0,auto);
+  }
+}
+@media (max-width: 900px) {
+  html { --public-utility-height: 0px; --public-nav-height: 60px; }
+  html body #root .site-header.public-site-header {
+    grid-template-rows: minmax(60px, auto);
+    grid-template-columns: minmax(0,1fr) auto;
+    padding-left: max(var(--site-gutter, 16px), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--site-gutter, 16px), env(safe-area-inset-right, 0px));
+  }
+  html body #root .site-header.public-site-header .nav-home,
+  html body #root .site-header.public-site-header .menu-button { grid-row: 1; }
+  html body #root .site-header.public-site-header .public-nav-panel {
+    max-height: calc(var(--compat-viewport-height) - max(60px, 3.5rem) - env(safe-area-inset-top, 0px));
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body #root .site-header.public-site-header .header-actions { justify-content: flex-start; }
+  html body #root .site-header.public-site-header .main-nav > a { min-height: 44px; padding-block: 6px; }
+  html { scroll-padding-top: calc(max(60px, 3.5rem) + 12px); }
+  html:has(.public-site-header) { scroll-padding-top: calc(max(60px, 3.5rem) + 12px); }
+}
+@supports not selector(:has(*)) {
+  /* A second row preserves the dock search without requiring :has() support. */
+  .public-site-header .dock-search[data-visible="false"] { display: none; }
+  .public-site-header .dock-search[data-visible="true"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    justify-self: stretch;
+  }
+}
+
+/* Native controls stay legible and remain zoomable. */
+@media (max-width: 600px) {
+  .home-search-query input, .resource-filter input, .resource-filter select,
+  .faq-filters input, .faq-filters select,
+  .catalogue-sidebar input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .catalogue-sidebar select, .auth-card input:not([type="checkbox"]):not([type="radio"]),
+  .auth-card select, .enquiry-card input:not([type="checkbox"]):not([type="radio"]),
+  .enquiry-card select, .enquiry-card textarea, .newsletter-email input {
+    font-size: 1rem;
+  }
+  .section-heading > h2, .section-heading > h1 { flex: 1 1 auto; }
+  #root .home-collection-title { overflow-wrap: anywhere; white-space: normal; }
+  .welcome-tax-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .welcome-tax-table th, .welcome-tax-table td,
+  .resource-story th, .resource-story td {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+  .resource-story table, .commercial-page table { max-width: 100%; }
+}
+
+/* The fixed detail action needs growth and scrolling when type is enlarged. */
+@media (max-width: 760px) {
+  #root .property-contact-mobile {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    max-height: calc(var(--compat-viewport-height) / 2);
+    overflow-y: auto;
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+  #root .property-contact-mobile strong,
+  #root .property-contact-mobile > a {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #root .property-contact-mobile > a { flex: 0 1 auto; height: auto; }
+  #root:has(.property-contact-mobile) .home-footer-shell {
+    padding-bottom: calc(max(92px, 5rem) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Keep modal controls reachable in short viewports and old browsers without dvh/cqi. */
+#root dialog[open], dialog[open] {
+  max-width: calc(100% - 1rem);
+  max-height: calc(var(--compat-viewport-height) - 1rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+dialog.gallery-dialog[open] {
+  max-width: 100%;
+  max-height: var(--compat-viewport-height);
+  height: var(--compat-viewport-height);
+}
+dialog.newsletter-banner {
+  --newsletter-edge: max(16px, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px));
+  max-height: calc(var(--newsletter-viewport-height, var(--compat-viewport-height)) - var(--newsletter-edge) * 2);
+  top: calc(var(--newsletter-viewport-top, 0px) + var(--newsletter-viewport-height, var(--compat-viewport-height)) / 2);
+}
+dialog.newsletter-banner[open] {
+  max-height: calc(var(--newsletter-viewport-height, var(--compat-viewport-height)) - var(--newsletter-edge) * 2);
+}
+@supports not (height: 100dvh) {
+  dialog.newsletter-banner[open] { min-height: min(532px, calc(var(--compat-viewport-height) - var(--newsletter-edge) * 2)); }
+  @media (max-width: 660px) { dialog.newsletter-banner[open] { min-height: 0; } }
+}
+.newsletter-banner .newsletter-content { min-width: 0; max-width: 100%; }
+.newsletter-banner h2 > span, .newsletter-banner h2 > em {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.newsletter-banner .newsletter-email input { height: auto; min-height: 49px; padding-block: 10px; }
+.newsletter-banner .newsletter-close { flex-shrink: 0; }
+@supports not (font-size: 1cqi) {
+  .newsletter-banner h2 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1;
+  }
+  @media (max-width: 660px) {
+    .newsletter-banner h2 { font-size: clamp(2rem, 8vw, 3.6rem); }
+  }
+}
+@media (max-width: 660px) {
+  .newsletter-banner .newsletter-content { padding-right: max(17px, env(safe-area-inset-right, 0px)); }
+  .newsletter-banner .newsletter-visual { height: clamp(105px, 20vh, 150px); }
+  .newsletter-banner[data-compact="true"] .newsletter-visual { display: none; }
+}
+
+/* Fallback for intrinsic photo boxes on engines without aspect-ratio. */
+@supports not (aspect-ratio: 16 / 10) {
+  .listing-tile-media { height: 0; padding-bottom: 62.5%; }
+  .resource-cards img { height: auto; }
+}
+
+/* Legacy static/account templates also share the fluid layout baseline. */
+.static-public-header nav, .site-header.wrap, .filter-tabs,
+.library-tabs, .card-bottom, .sort-controls, .footer-bottom {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.static-public-header a, .site-header.wrap .brand, .brand-wordmark {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.static-public-header nav { height: auto; }
