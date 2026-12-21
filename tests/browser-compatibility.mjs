@@ -74,7 +74,8 @@ try{
    try{
     for(const route of routes){
      const response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
-     assert.equal(response.status(),200,route);
+     if(response)assert.equal(response.status(),200,route);
+     else assert.equal(new URL(page.url()).pathname,new URL(origin+route).pathname,route);
      await page.locator('h1').first().waitFor({state:'attached',timeout:8000}).catch(()=>{});
      if(route.includes('/ressources/'+slug+'/')||route==='/'+lang+'/')await page.locator('.public-site-header').waitFor({state:'visible',timeout:10000});
      if(width!==1440)await page.evaluate(scale=>document.documentElement.style.setProperty('font-size',scale+'%','important'),width===320?150:200);
