@@ -95,3 +95,15 @@ test('hotel calculators keep their published units and reject out-of-range or em
  assert.deepEqual(weeklyCashProjection(100,50,110,45),{scheduled:40,delayed:-5,shortfall:5});
  assert.equal(weeklyCashProjection(100,50,110,60),null);
 });
+
+test('legacy welcome-tax URL keeps its noindex HTML and cannot hydrate into the marketplace',async()=>{
+ for(const lang of ['fr','en','zh']){
+  const page=await request('/'+lang+'/taxe-de-bienvenue/');
+  assert.equal(page.status,200);
+  assert.match(page.headers.get('x-robots-tag'),/noindex/);
+  const body=await page.text();
+  assert.match(body,/<meta name="robots" content="noindex,follow">/);
+  assert.doesNotMatch(body,/<script type="module"/);
+  assert.match(body,new RegExp('href="/'+lang+'/commercial/"'));
+ }
+});
