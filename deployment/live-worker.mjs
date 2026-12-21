@@ -11,6 +11,7 @@ import {generatedArticlePath,generatedArticleSitemap,knownThemeRoute,serveTheme,
 import {withGoogleAdsCsp} from './google-ads-csp.mjs';
 import {createAccountApi} from './account-api.mjs';
 import {runAlerts} from './account-alerts.mjs';
+import {createNewsletterApi,runNewsletterAlerts} from './newsletter.mjs';
 import {createAdminApi,protectAdminPage} from './admin-api.mjs';
 import {createEnquiryIntake} from './enquiry-intake.mjs';
 
@@ -29,6 +30,7 @@ async function listingSettings(env){
 async function loadCatalogue(site,fallback,env){const result=await loadSourceCatalogue(site,fallback,{db:env&&env.ACCOUNTS});return {...result,catalogue:applyListingSettings(result.catalogue,await listingSettings(env))};}
 const adminApi=createAdminApi({site,onListingsChanged:()=>{settingsCache.at=0;invalidateCatalogue();}});
 const enquiryIntake=createEnquiryIntake({site});
+const newsletterApi=createNewsletterApi({site});
 const turnstile=accountsEnabled&&/^0x[A-Za-z0-9_-]{10,}$/.test(site.account.turnstileSiteKey||'');
 const turnstileOrigin='https://challenges.cloudflare.com';
 const checkedDay=c=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(c.updatedAt));
@@ -37,6 +39,12 @@ export async function handleLiveRequest(request,env){
  const url=new URL(request.url),local=['127.0.0.1','localhost'].includes(url.hostname);
  const wrapped=(r,policy)=>responseHeaders(r,request,policy);
  if(!local&&!['motelavendre.ca','www.motelavendre.ca'].includes(url.hostname))return wrapped(new Response('Not found',{status:404}));
+ if(url.pathname.startsWith('/api/newsletter/')){
+  if(!local&&(url.hostname!=='motelavendre.ca'||url.protocol!=='https:'))return wrapped(Response.json({status:'error'},{status:403,headers:{'Cache-Control':'no-store'}}));
+  const response=wrapped(await newsletterApi(request,env));
+  response.headers.set('Referrer-Policy','no-referrer');
+  return response;
+ }
  if(url.pathname.startsWith('/api/account/')){
   // Account API (Cloudflare D1). Plain HTTP is refused rather than redirected so credentials never travel unencrypted.
   if(!accountsEnabled)return wrapped(Response.json({error:'unavailable'},{status:404,headers:{'Cache-Control':'no-store'}}));
@@ -144,7 +152,8 @@ export async function handleScheduled(event,env,ctx){
  if(!accountsEnabled||!env.ACCOUNTS)return;
  ctx.waitUntil((async()=>{
   try{await runListingLifecycle(env,{replyTo:site.ownerEmail||''});invalidateCatalogue();}catch(error){console.warn('listing lifecycle failed:',String(error?.message||error).slice(0,140));}
-  const {catalogue,status}=await loadCatalogue(site,fallback,env);if(status!=='live'){console.log('account-alerts skipped: catalogue',status);return;}await runAlerts(env,{site,catalogue});
+  const {catalogue,status}=await loadCatalogue(site,fallback,env);if(status!=='live'){console.log('account-alerts skipped: catalogue',status);return;}const alerts=await runAlerts(env,{site,catalogue});
+  try{console.log("newsletter-alerts",JSON.stringify(await runNewsletterAlerts(env,{site,catalogue,maxEmails:Math.max(0,80-(alerts.sent||0))})));}catch{console.warn("newsletter alerts failed");}
  })());
 }
 export default {fetch:handleLiveRequest,scheduled:handleScheduled};

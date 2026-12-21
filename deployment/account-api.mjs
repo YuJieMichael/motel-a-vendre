@@ -108,7 +108,7 @@ export async function deliverMail(env, message) {
   if (typeof env.ACCOUNT_MAIL_LOG === 'function') { await env.ACCOUNT_MAIL_LOG(message); return; }
   if (!env.RESEND_API_KEY || !env.MAIL_FROM) throw new ApiError(503, 'unavailable');
   let r;
-  try { r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(10000), headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: env.MAIL_FROM, to: [message.to], subject: message.subject, text: message.text, ...(message.headers ? { headers: message.headers } : {}) }) }); }
+  try { r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(10000), headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', ...(message.idempotencyKey ? { 'Idempotency-Key': message.idempotencyKey } : {}) }, body: JSON.stringify({ from: env.MAIL_FROM, to: [message.to], subject: message.subject, text: message.text, ...(message.headers ? { headers: message.headers } : {}) }) }); }
   catch { throw new ApiError(503, 'unavailable'); }
   if (!r.ok) throw new ApiError(503, 'unavailable');
 }
