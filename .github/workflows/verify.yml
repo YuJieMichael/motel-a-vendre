@@ -21,3 +21,9 @@ jobs:
         run: npm run build
       - name: Verify frontend and Worker
         run: npm test
+      - name: Prepare and verify cross-browser production assets
+        run: |
+          node scripts/prepare-release.cjs
+          npm install --no-save --package-lock=false playwright@1.66.0
+          node node_modules/playwright/cli.js install --with-deps webkit
+          node tests/browser-compatibility.mjs
