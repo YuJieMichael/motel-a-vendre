@@ -29,7 +29,12 @@ function installEditorial(root,publicDir,release){
   const dest=path.join(publicDir,file);
   if(fs.existsSync(dest))throw Error('Editorial asset would overwrite '+file);
   fs.mkdirSync(path.dirname(dest),{recursive:true});
-  fs.writeFileSync(dest,Buffer.from(base64,'base64'));
+  const content=Buffer.from(base64,'base64');
+  if(file.endsWith('/index.html')){
+   const markup=content.toString('utf8');
+   const stylesheet='<link rel="stylesheet" href="/browser-compatibility.css?v=20261221">';
+   fs.writeFileSync(dest,markup.includes('/browser-compatibility.css')?markup:markup.replace('</head>',stylesheet+'</head>'));
+  }else fs.writeFileSync(dest,content);
  }
  fs.writeFileSync(path.join(release,'editorial-inputs.mjs'),'export const editorial='+JSON.stringify(routes)+';\nexport const editorialVersion='+JSON.stringify(hash.slice(0,16))+';\n');
  return {routes:Object.keys(routes).length,version:hash.slice(0,16)};

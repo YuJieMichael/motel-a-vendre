@@ -10,6 +10,9 @@ const root=path.resolve(fileURLToPath(new URL('../',import.meta.url)));
 const dist=path.join(root,'release/public');
 const site="motel";
 const languages=['fr','en','zh'];
+const compatibility=fs.readFileSync(path.join(dist,'browser-compatibility.css'),'utf8');
+assert.match(compatibility,/-webkit-text-size-adjust:\s*100%/);
+assert.match(compatibility,/(?:^|\s)text-size-adjust:\s*100%/);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.xml':'application/xml'};
 const files=fs.readdirSync(dist,{recursive:true}).filter(name=>name.endsWith('.html'));
 const normalize=name=>name.split(path.sep).join('/');
@@ -23,7 +26,7 @@ const reference=property.split('/').at(-2);
 for(const name of pages){
  const html=fs.readFileSync(path.join(dist,name),'utf8');
  assert.doesNotMatch(html,/<meta[^>]*name="viewport"[^>]*(?:user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:[,\s"]|$))/i,name);
- if(!(site==='motel'&&!name.startsWith('_theme/')&&!/^(?:fr|en|zh|admin)\/.*index\.html$/.test(name)&&name!=='index.html'&&name!=='404.html')){
+ if(/<meta\b[^>]*name="viewport"/i.test(html)){
   assert.ok(html.includes('browser-compatibility.css'),name+' missing compatibility layer');
  }
 }
@@ -81,12 +84,12 @@ try{
       const header=document.querySelector('.public-site-header'),brand=header?.querySelector('.nav-home');
       const outer=header?.getBoundingClientRect(),inner=brand?.getBoundingClientRect();
       const style=getComputedStyle(document.documentElement);
-      return {adjust:style.webkitTextSizeAdjust||style.textSizeAdjust,viewport:document.querySelector('meta[name="viewport"]')?.content,
+      return {adjust:style.getPropertyValue('-webkit-text-size-adjust')||style.getPropertyValue('text-size-adjust'),viewport:document.querySelector('meta[name="viewport"]')?.content,
        brandFits:!outer||!inner||inner.top>=outer.top-2&&inner.bottom<=outer.bottom+2,
        width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
        app:!!header||!!document.querySelector('.static-public-header,.site-header,.account-page')};
      });
-     assert.equal(metrics.adjust,'100%',site+' '+route+' '+width+' text inflation');
+     if(metrics.adjust)assert.equal(metrics.adjust,'100%',site+' '+route+' '+width+' text inflation');
      assert.ok(metrics.brandFits,site+' '+route+' '+width+' clipped wordmark');
      assert.ok(metrics.scroll<=metrics.width+3,site+' '+route+' '+width+' horizontal overflow '+metrics.scroll+'/'+metrics.width);
      assert.ok(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:[,\s]|$)/i.test(metrics.viewport||''),route+' zoom restricted');

@@ -260,11 +260,16 @@ dialog.newsletter-banner[open] {
   @media (max-width: 660px) { dialog.newsletter-banner[open] { min-height: 0; } }
 }
 .newsletter-banner .newsletter-content { min-width: 0; max-width: 100%; }
-.newsletter-banner h2 > span, .newsletter-banner h2 > em {
+dialog.newsletter-banner h2 > span, dialog.newsletter-banner h2 > em {
   white-space: normal;
+  max-width: 100%;
   overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
-.newsletter-banner .newsletter-email input { height: auto; min-height: 49px; padding-block: 10px; }
+dialog.newsletter-banner .newsletter-content { justify-content: safe center; }
+dialog.newsletter-banner .newsletter-email input { height: auto; min-height: 49px; padding-block: 10px; }
+dialog.newsletter-banner .newsletter-consent, dialog.newsletter-banner .newsletter-privacy,
+dialog.newsletter-banner .newsletter-micro { min-width: 0; overflow-wrap: anywhere; }
 .newsletter-banner .newsletter-close { flex-shrink: 0; }
 @supports not (font-size: 1cqi) {
   .newsletter-banner h2 {
