@@ -1,6 +1,22 @@
 import {theme} from './public-theme-inputs.mjs';
 
 export const knownThemeRoute=path=>Object.hasOwn(theme.routes,path);
+const article=/^\/ressources\/[a-z0-9-]+\/(?:fr|en|zh)\/$/;
+export function generatedArticlePath(pathname){
+ const path=pathname.replace(/\/index\.html$/,'/').replace(/\/?$/,'/');
+ return article.test(path)&&knownThemeRoute(path)?path:null;
+}
+
+export function generatedArticleSitemap(site,existing){
+ return Object.keys(theme.routes).filter(path=>article.test(path)&&!Object.hasOwn(existing,path)&&!theme.routes[path].noindex).map(path=>{
+  const base=path.replace(/(?:fr|en|zh)\/$/,'');
+  const alternates=[['fr','fr-CA'],['en','en-CA'],['zh','zh-Hans'],['fr','x-default']].filter(([lang])=>{
+   const entry=theme.routes[base+lang+'/'];
+   return entry&&!entry.noindex;
+  });
+  return '<url><loc>'+site.siteOrigin+path+'</loc>'+alternates.map(([lang,tag])=>'<xhtml:link rel="alternate" hreflang="'+tag+'" href="'+site.siteOrigin+base+lang+'/"/>').join('')+'</url>';
+ });
+}
 export const snapshotItemMatches=item=>theme.baseline[item.reference]===JSON.stringify(item);
 export const snapshotMatches=catalogue=>catalogue.items.length===Object.keys(theme.baseline).length&&catalogue.items.every(snapshotItemMatches);
 

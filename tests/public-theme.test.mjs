@@ -64,3 +64,34 @@ test('localized HTML and seller bundle preserve UTF-8 and the analytics policy s
  const account=await request('/fr/compte/');
  assert.doesNotMatch(account.headers.get('content-security-policy'),/cloudflareinsights/);
 });
+
+test('approved new articles are served with localized sitemap entries',async()=>{
+ const paths=['fr','en','zh'].map(lang=>'/ressources/test-manual-editorial/'+lang+'/');
+ try{
+  for(const path of paths)theme.routes[path]={hashes:[],noindex:false};
+  const fixture={...env,ASSETS:{async fetch(req){
+   const path=new URL(req.url).pathname.replace(/^\/_theme/,'');
+   if(paths.includes(path))return new Response('<html><h1>Editorial fixture</h1></html>');
+   return env.ASSETS.fetch(req);
+  }}};
+  const page=await handleLiveRequest(new Request(origin+paths[0]),fixture);
+  assert.equal(page.status,200);
+  assert.equal(page.headers.get('x-mav-frontend-version'),theme.version);
+  const sitemap=await (await handleLiveRequest(new Request(origin+'/sitemap.xml'),fixture)).text();
+  for(const path of paths)assert.ok(sitemap.includes('<loc>'+origin+path+'</loc>'));
+  assert.ok(sitemap.includes('hreflang="x-default" href="'+origin+paths[0]+'"'));
+ }finally{for(const path of paths)delete theme.routes[path];}
+});
+test('hotel calculators keep their published units and reject out-of-range or empty ratios',async()=>{
+ const {lodgingMetrics,operatingMargin,weeklyCashProjection}=await import('../public-theme/commercial-calculators.mjs');
+ const hotel=lodgingMetrics(600,300,42000);
+ assert.equal(hotel.occupancy,0.5);
+ assert.equal(hotel.adr,140);
+ assert.equal(hotel.revpar,70);
+ assert.equal(lodgingMetrics(1,2,1),null);
+ assert.equal(lodgingMetrics(0,0,0),null);
+ assert.equal(operatingMargin(100,65).ratio,0.35);
+ assert.equal(operatingMargin(0,65),null);
+ assert.deepEqual(weeklyCashProjection(100,50,110,45),{scheduled:40,delayed:-5,shortfall:5});
+ assert.equal(weeklyCashProjection(100,50,110,60),null);
+});

@@ -6,7 +6,8 @@ import {recordEvent} from './metrics.mjs';
 import {template,translations,site,fallback} from './runtime-inputs.mjs';
 import {responseHeaders} from './worker.mjs';
 import {canonicalEditorial,editorialSitemap,serveEditorial} from './editorial-worker.mjs';
-import {knownThemeRoute,serveTheme,snapshotItemMatches,snapshotMatches} from './public-theme.mjs';
+import {editorial as editorialRoutes} from './editorial-inputs.mjs';
+import {generatedArticlePath,generatedArticleSitemap,knownThemeRoute,serveTheme,snapshotItemMatches,snapshotMatches} from './public-theme.mjs';
 import {withGoogleAdsCsp} from './google-ads-csp.mjs';
 import {createAccountApi} from './account-api.mjs';
 import {runAlerts} from './account-alerts.mjs';
@@ -88,6 +89,12 @@ export async function handleLiveRequest(request,env){
  const route=/^\/(fr|en|zh)(?:\/(.*))?$/.exec(url.pathname);
  const dynamic=['/data/catalogue-data.js','/api/catalogue','/sitemap.xml'].includes(url.pathname);
  const editorial=canonicalEditorial(url.pathname);
+ const article=generatedArticlePath(url.pathname);
+ if(article&&!editorial){
+  if(article!==url.pathname)return wrapped(Response.redirect(new URL(article+url.search,url).href,308));
+  const page=await serveTheme(request,env,article);
+  if(page)return wrapped(page.reply,page.csp);
+ }
  if(!route&&!dynamic&&!editorial)return wrapped(await env.ASSETS.fetch(request));
  const {catalogue,status}=await loadCatalogue(site,fallback,env);
  if(url.pathname==='/data/catalogue-data.js')return wrapped(new Response(request.method==='HEAD'?null:'const MAV_CATALOGUE = '+JSON.stringify(catalogue).replace(/</g,'\\u003c')+';\n',{headers:{'Content-Type':'application/javascript; charset=utf-8','X-Catalogue-Status':status}}));
@@ -105,7 +112,7 @@ export async function handleLiveRequest(request,env){
   for(const lang of ['fr','en','zh'])for(const [kind,reference]of [['home',''],['guide',''],...catalogue.items.map(p=>['property',p.reference])]){
    urls.push(`<url><loc>${site.siteOrigin+'/'+renderer.publicPath(lang,kind,reference)}</loc>${['fr','en','zh'].map(l=>`<xhtml:link rel="alternate" hreflang="${locales[l]}" href="${site.siteOrigin+'/'+renderer.publicPath(l,kind,reference)}"/>`).join('')}</url>`);
   }
-  urls.push(...editorialSitemap(site,catalogue,status));
+  urls.push(...editorialSitemap(site,catalogue,status),...generatedArticleSitemap(site,editorialRoutes));
   return wrapped(new Response(request.method==='HEAD'?null:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+urls.join('')+'</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8'}}));
  }
  const lang=route[1],tail=(route[2]||'').replace(/index\.html$/,'').replace(/\/$/,'');

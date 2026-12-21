@@ -18,6 +18,7 @@ body{margin:0}
 .resource-story .article-cover{margin:0 auto 2.4rem;max-width:60rem}
 .resource-story img{display:block;max-width:100%;height:auto;border-radius:.6rem}
 .article-cover img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#f2ece7}
+.resource-story figcaption a{text-decoration:underline;text-underline-offset:.2em}
 .resource-story figcaption{color:#675951;font-size:.82rem;margin-top:.48rem}
 .article-table{overflow:auto;margin-block:1.5rem}
 .article-table table{width:100%;border-collapse:collapse;background:#fffdfb}
