@@ -751,5 +751,37 @@
       480,
       800
     ]
+  },
+  {
+    "slug": "motel-carnet-travaux",
+    "date": "2026-12-21",
+    "updated": "2026-12-21",
+    "propertyType": "hotel-motel",
+    "editorialManaged": true,
+    "cover": "cover.jpg",
+    "editions": {
+      "fr": {
+        "title": "Acheter un motel : constituer un carnet de travaux chambre par chambre",
+        "summary": "Préparez un carnet par chambre, rapprochez les soumissions et distinguez le montant des travaux des périodes d’indisponibilité des chambres.",
+        "audience": "Acheteurs et futurs exploitants de motels",
+        "imageAlt": "Tournevis et embouts dans un coffret de réparation"
+      },
+      "en": {
+        "title": "Buying a motel: build a room-by-room maintenance ledger before your offer",
+        "summary": "Create a room-by-room maintenance ledger, compare staged quotations and separate the cost of work from the interruption to operating rooms.",
+        "audience": "Motel buyers and incoming operators",
+        "imageAlt": "Screwdriver and bits in a repair tool case"
+      },
+      "zh": {
+        "title": "收购汽车旅馆：出价前按房间建立维修支出台账",
+        "summary": "按照房间记录维护事项、核对分阶段报价，并把工程支出与客房暂停使用的影响分开。",
+        "audience": "汽车旅馆收购买家与新经营者",
+        "imageAlt": "维修工具盒中的螺丝刀和批头"
+      }
+    },
+    "coverWidths": [
+      480,
+      800
+    ]
   }
 ]
