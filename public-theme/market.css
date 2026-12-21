@@ -7881,7 +7881,4 @@ footer[hidden]{display:none!important}
 .workspace-shell :is(.project-open,.project-search) { color: var(--site-blue-deep); }
 .workspace-shell :is(a,button,summary,input,select):focus-visible { outline: 2px solid var(--site-blue); outline-offset: 2px; }
 
-/* Direct resource destinations in the mobile menu. */
-html body .site-header.public-site-header .main-nav > .mobile-resource-link { display: none; }
-@media (max-width: 900px) { html body .site-header.public-site-header .main-nav > .mobile-resource-link { display: inline-flex; } .public-site-header .main-nav > .resources-menu { display: none; } }
 #root .public-page-content .welcome-tax-shell { margin-left: auto; margin-right: auto; margin-inline: auto; }

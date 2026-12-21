@@ -135,11 +135,16 @@ export function noticeMail(kind, row) {
 export async function runListingLifecycle(env, { now = () => Date.now(), replyTo = '', fetchImpl = (...a) => fetch(...a), log = console.log } = {}) {
   const db = env && env.ACCOUNTS; if (!db) return { skipped: 'no-db' };
   const t = Math.floor(now() / 1000);
-  const expiring = (await db.prepare("SELECT reference FROM listings WHERE status='published' AND free_until IS NOT NULL AND free_until<=?1").bind(t).all()).results || [];
-  for (const r of expiring) await db.batch([
-    db.prepare("UPDATE listings SET status='expired',revision=revision+1,updated_at=?2,updated_by='system' WHERE reference=?1 AND status='published'").bind(r.reference, t),
-    db.prepare("INSERT INTO staff_audit(actor,action,target,at) VALUES('system','listing_expire',?1,?2)").bind(r.reference, t)
-  ]);
+  const expiring = (await db.prepare("SELECT reference FROM listings WHERE status='published' AND free_listing=1 AND free_until IS NOT NULL AND free_until<=?1").bind(t).all()).results || [];
+  let expired = 0;
+  for (const r of expiring) {
+    // Recheck the free term at the write; staff may have renewed or protected the listing since the read.
+    const [updated] = await db.batch([
+      db.prepare("UPDATE listings SET status='expired',revision=revision+1,updated_at=?2,updated_by='system' WHERE reference=?1 AND status='published' AND free_listing=1 AND free_until<=?2").bind(r.reference, t),
+      db.prepare("INSERT INTO staff_audit(actor,action,target,at) SELECT 'system','listing_expire',?1,?2 WHERE changes()=1").bind(r.reference, t)
+    ]);
+    expired += Number(updated.meta?.changes ?? updated.changes ?? 0);
+  }
   async function send(kind, row) {
     const mail = noticeMail(kind, row);
     if (typeof env.ACCOUNT_MAIL_LOG === 'function') { env.ACCOUNT_MAIL_LOG({ to: row.seller_email, ...mail }); return true; }
@@ -153,11 +158,11 @@ export async function runListingLifecycle(env, { now = () => Date.now(), replyTo
   }
   let reminders = 0, notices = 0;
   const due = (await db.prepare(`SELECT reference,item,free_until,seller_name,seller_email,seller_language FROM listings
-    WHERE status='published' AND free_until>?1 AND free_until<=?2 AND reminder_sent_at IS NULL AND seller_email IS NOT NULL LIMIT 40`).bind(t, t + REMINDER_DAYS * 86400).all()).results || [];
+    WHERE status='published' AND free_listing=1 AND free_until>?1 AND free_until<=?2 AND reminder_sent_at IS NULL AND seller_email IS NOT NULL LIMIT 40`).bind(t, t + REMINDER_DAYS * 86400).all()).results || [];
   for (const row of due) if (await send('reminder', row)) { await db.prepare('UPDATE listings SET reminder_sent_at=?2 WHERE reference=?1 AND free_until=?3').bind(row.reference, t, row.free_until).run(); reminders++; }
   const ended = (await db.prepare(`SELECT reference,item,free_until,seller_name,seller_email,seller_language FROM listings
-    WHERE status='expired' AND expiry_notice_sent_at IS NULL AND seller_email IS NOT NULL AND free_until>?1 LIMIT 40`).bind(t - REMINDER_DAYS * 86400).all()).results || [];
+    WHERE status='expired' AND free_listing=1 AND expiry_notice_sent_at IS NULL AND seller_email IS NOT NULL AND free_until>?1 LIMIT 40`).bind(t - REMINDER_DAYS * 86400).all()).results || [];
   for (const row of ended) if (await send('expired', row)) { await db.prepare('UPDATE listings SET expiry_notice_sent_at=?2 WHERE reference=?1 AND free_until=?3').bind(row.reference, t, row.free_until).run(); notices++; }
-  log(`listings: ${expiring.length} expired, ${reminders} reminders, ${notices} expiry notices`);
-  return { expired: expiring.length, reminders, notices };
+  log(`listings: ${expired} expired, ${reminders} reminders, ${notices} expiry notices`);
+  return { expired, reminders, notices };
 }

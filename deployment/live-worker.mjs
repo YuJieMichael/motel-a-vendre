@@ -51,6 +51,12 @@ export async function handleLiveRequest(request,env){
   if(!local&&(url.hostname!=='motelavendre.ca'||url.protocol!=='https:'))return wrapped(Response.json({error:'forbidden'},{status:403,headers:{'Cache-Control':'no-store'}}));
   return wrapped(await accountApi(request,env));
  }
+ if(url.pathname==='/api/enquiry/status'&&request.method==='GET'){
+  if(!local&&(url.hostname!=='motelavendre.ca'||url.protocol!=='https:'))return wrapped(Response.json({ready:false},{status:403,headers:{'Cache-Control':'no-store'}}));
+  let ready=false;
+  try{ready=await enquiryIntake.health(env);}catch{/* database unavailable */}
+  return wrapped(Response.json({ready},{status:ready?200:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}}));
+ }
  if(url.pathname==='/api/enquiry'){
   // Enquiries are stored in this site's D1 and emailed to the owner.
   if(!local&&(url.hostname!=='motelavendre.ca'||url.protocol!=='https:'))return wrapped(Response.json({error:'forbidden'},{status:403,headers:{'Cache-Control':'no-store'}}));
@@ -151,6 +157,7 @@ export async function handleLiveRequest(request,env){
 export async function handleScheduled(event,env,ctx){
  if(!accountsEnabled||!env.ACCOUNTS)return;
  ctx.waitUntil((async()=>{
+  if(event.cron==='7 * * * *'){await enquiryIntake.retryPending(env);return;}
   try{await runListingLifecycle(env,{replyTo:site.ownerEmail||''});invalidateCatalogue();}catch(error){console.warn('listing lifecycle failed:',String(error?.message||error).slice(0,140));}
   const {catalogue,status}=await loadCatalogue(site,fallback,env);if(status!=='live'){console.log('account-alerts skipped: catalogue',status);return;}const alerts=await runAlerts(env,{site,catalogue});
   try{console.log("newsletter-alerts",JSON.stringify(await runNewsletterAlerts(env,{site,catalogue,maxEmails:Math.max(0,80-(alerts.sent||0))})));}catch{console.warn("newsletter alerts failed");}
