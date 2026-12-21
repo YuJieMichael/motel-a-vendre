@@ -49,7 +49,7 @@ const server=http.createServer((req,res)=>{
  }
  let name=decodeURIComponent(url.pathname).replace(/^\/+/,'');
  if(!name||name.endsWith('/'))name+='index.html';
- const candidates=site==='motel'&&name.endsWith('.html')?['_theme/'+name,name]:[name];
+ const candidates=site==='motel'&&name.endsWith('.html')&&!url.searchParams.has('legacy-preview')?['_theme/'+name,name]:[name];
  for(const relative of candidates){
   const file=path.resolve(dist,relative);
   if(!file.startsWith(dist+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())continue;
@@ -76,6 +76,7 @@ try{
    '/'+lang+'/#acheter',
    '/'+lang+'/#publier'
   ];
+  if(site==='motel')routes.push('/'+lang+'/proprietes/'+reference+'/?legacy-preview=1','/'+lang+'/commercial/?legacy-preview=1','/'+lang+'/'+hub+'/?legacy-preview=1','/ressources/motel-nuitees/'+lang+'/?legacy-preview=1');
   for(const width of [320,390,1440]){
    const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<600,isMobile:width<600,reducedMotion:'reduce',colorScheme:'dark'});
    await context.addInitScript(()=>{try{localStorage.setItem('buyer-newsletter-suppression:v1',JSON.stringify({until:Date.now()+3600000}));}catch{}});
@@ -86,12 +87,12 @@ try{
      if(response)assert.equal(response.status(),200,route);
      else assert.equal(new URL(page.url()).pathname,new URL(origin+route).pathname,route);
      await page.locator('h1').first().waitFor({state:'attached',timeout:8000}).catch(()=>{});
-     if(route.includes('/ressources/'+slug+'/')||route==='/'+lang+'/')await page.locator('.public-site-header').waitFor({state:'visible',timeout:10000});
+     if(!route.includes('legacy-preview')&&(route.includes('/ressources/'+slug+'/')||route==='/'+lang+'/'))await page.locator('.public-site-header').waitFor({state:'visible',timeout:10000});
      if(width!==1440)await page.evaluate(scale=>document.documentElement.style.setProperty('font-size',scale+'%','important'),width===320?150:200);
      await page.evaluate(()=>document.fonts.ready);
      await page.waitForTimeout(150);
      const metrics=await page.evaluate(()=>{
-      const header=document.querySelector('.public-site-header'),brand=header?.querySelector('.nav-home');
+      const header=document.querySelector('.public-site-header,header.site-header.wrap'),brand=header?.querySelector('.nav-home,.brand');
       const outer=header?.getBoundingClientRect(),inner=brand?.getBoundingClientRect();
       const style=getComputedStyle(document.documentElement);
       return {adjust:style.getPropertyValue('-webkit-text-size-adjust')||style.getPropertyValue('text-size-adjust'),viewport:document.querySelector('meta[name="viewport"]')?.content,
