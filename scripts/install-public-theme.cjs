@@ -24,6 +24,7 @@ function installPublicTheme(root,publicDir,release){
   copy(file,file);
  }
  fs.writeFileSync(path.join(release,'public-theme-inputs.mjs'),'export const theme='+JSON.stringify({routes,baseline,version})+';\n');
- return {routes:Object.keys(routes).length,version};
+ const immutableAssets=assets.filter(file=>/^assets\/[\w-]+-[\w-]{8}\.(?:css|js)$/.test(file));
+ return {routes:Object.keys(routes).length,version,immutableAssets};
 }
 module.exports={installPublicTheme};
