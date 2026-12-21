@@ -6,6 +6,7 @@ import {recordEvent} from './metrics.mjs';
 import {template,translations,site,fallback} from './runtime-inputs.mjs';
 import {responseHeaders} from './worker.mjs';
 import {canonicalEditorial,editorialSitemap,serveEditorial} from './editorial-worker.mjs';
+import {knownThemeRoute,serveTheme,snapshotItemMatches,snapshotMatches} from './public-theme.mjs';
 import {withGoogleAdsCsp} from './google-ads-csp.mjs';
 import {createAccountApi} from './account-api.mjs';
 import {runAlerts} from './account-alerts.mjs';
@@ -80,6 +81,7 @@ export async function handleLiveRequest(request,env){
   headers.set('Cache-Control','no-store');headers.set('X-Robots-Tag','noindex, nofollow');
   return wrapped(new Response(response.body,{status:response.status,headers}));
  }
+ if(/^\/_theme(?:\/|$)/.test(url.pathname))return wrapped(new Response('Not found',{status:404,headers:{'X-Robots-Tag':'noindex'}}));
  if(['/','/index.html'].includes(url.pathname))return wrapped(Response.redirect(new URL('/fr/'+url.search,local?url.origin:site.siteOrigin).href,301));
  if(url.pathname==='/googleb6173475a8eadbeb.html')return wrapped(new Response(request.method==='HEAD'?null:'google-site-verification: googleb6173475a8eadbeb.html',{headers:{'Content-Type':'text/html; charset=utf-8'}}));
  const oldTarget=Routes.legacyTarget(url.pathname);if(oldTarget){const target=new URL(oldTarget,local?url.origin:site.siteOrigin);target.search=url.search;return wrapped(Response.redirect(target.href,301));}
@@ -92,6 +94,12 @@ export async function handleLiveRequest(request,env){
  if(url.pathname==='/api/catalogue')return wrapped(new Response(request.method==='HEAD'?null:JSON.stringify({catalogue,status,refreshIntervalSeconds:300}),{headers:{'Content-Type':'application/json; charset=utf-8','X-Catalogue-Status':status}}));
  if(editorial)return serveEditorial(request,env,{catalogue,status,translations,wrap:wrapped});
  const renderer=createRenderer({template,translations,catalogue,site,indexable:true});
+ const normal=url.pathname.replace(/\/index\.html$/,'/').replace(/\/?$/,'/');
+ if(/^\/(?:fr|en|zh)\/taxe-de-bienvenue\/$/.test(normal)&&knownThemeRoute(normal)){
+  if(url.pathname!==normal)return wrapped(Response.redirect(new URL(normal+url.search,url).href,308));
+  const themed=await serveTheme(request,env,normal,{noindex:true});
+  if(themed)return wrapped(themed.reply,themed.csp);
+ }
  if(url.pathname==='/sitemap.xml'){
   const urls=[];
   for(const lang of ['fr','en','zh'])for(const [kind,reference]of [['home',''],['guide',''],...catalogue.items.map(p=>['property',p.reference])]){
@@ -112,6 +120,11 @@ export async function handleLiveRequest(request,env){
  const canonicalPath='/'+renderer.publicPath(lang,kind,property?.reference||'');
  if(url.pathname!==canonicalPath)return wrapped(Response.redirect(new URL(canonicalPath+url.search,url).href,308));
  let {html}=renderer.make(lang,kind,property);
+ if(kind==='home'||kind==='property'){
+  const hasCurrentMarkup=kind==='home'?snapshotMatches(catalogue):snapshotItemMatches(property);
+  const themed=await serveTheme(request,env,hasCurrentMarkup?canonicalPath:'/',{status,liveHtml:hasCurrentMarkup?undefined:html});
+  if(themed)return wrapped(themed.reply,themed.csp);
+ }
  if(status!=='live')html=html.replace('<main ',`<aside class="catalogue-status" role="status">${notices[lang]+checkedDay(catalogue)}</aside><main `);
  const json=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
  const hash=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(json)))));

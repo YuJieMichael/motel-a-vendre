@@ -1,5 +1,6 @@
 
 import Views from '../lib/property-view.js';
+import {serveTheme,snapshotMatches} from './public-theme.mjs';
 import {editorial,editorialVersion} from './editorial-inputs.mjs';
 
 const html=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -38,6 +39,11 @@ export async function serveEditorial(request,env,{catalogue,status,translations,
  if(!path)return null;
  if(url.pathname!==path)return wrap(Response.redirect(new URL(path+url.search,url).href,308));
  const entry=editorial[path],lang=entry.lang;
+ const indexable=eligible(path,entry,catalogue,status)&&!(entry.kind==='inventory'&&qualifiedSearch(url.searchParams));
+ if(entry.kind!=='inventory'||snapshotMatches(catalogue)){
+  const themed=await serveTheme(request,env,path,{editorialVersion,noindex:!indexable});
+  if(themed)return wrap(themed.reply,themed.csp);
+ }
  const asset=await env.ASSETS.fetch(new Request(new URL(path,url),{method:'GET'}));
  if(asset.status!==200)return wrap(new Response('Editorial page unavailable',{status:asset.status===404?503:asset.status,headers:{'Cache-Control':'no-store'}}));
  let markup=await asset.text();
@@ -47,7 +53,6 @@ export async function serveEditorial(request,env,{catalogue,status,translations,
   const text={fr:'Voir le catalogue en direct',en:'Browse the live catalogue',zh:'浏览实时房源'}[lang];
   markup=markup.replace('<!-- MAV_EDITORIAL_LIVE_INVENTORY -->',()=>'<div class="listing-grid">'+cards+'</div><p><a href="/'+lang+'/#listings">'+text+'</a></p>');
  }
- const indexable=eligible(path,entry,catalogue,status)&&!(entry.kind==='inventory'&&qualifiedSearch(url.searchParams));
  if(!indexable)markup=markup.replace(/<meta name="robots" content="(?:index|noindex),follow">/,'<meta name="robots" content="noindex,follow">');
  const h=new Headers({'Content-Type':'text/html; charset=utf-8','X-MAV-Editorial-Version':editorialVersion});
  if(!indexable)h.set('X-Robots-Tag','noindex, follow');

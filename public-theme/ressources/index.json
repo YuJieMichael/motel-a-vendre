@@ -1,0 +1,752 @@
+[
+  {
+    "slug": "motel-nuitees",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-10",
+    "editions": {
+      "fr": {
+        "title": "Acheter un motel : vérifier les nuitées vendues en basse saison",
+        "audience": "Acquéreurs de motels",
+        "summary": "Rapprochez le registre de séjour et les règlements. Une chambre indisponible, une gratuité et une réservation annulée ont des effets différents sur les nuitées vendues.",
+        "imageAlt": "Motel photographié de nuit"
+      },
+      "en": {
+        "title": "Buying a motel: verifying paid room nights in the low season",
+        "audience": "Motel acquisition buyers",
+        "summary": "Reconcile the stay ledger with settlements. An unavailable room, a complimentary stay and a cancellation have different effects on paid room nights.",
+        "imageAlt": "Motel exterior at night"
+      },
+      "zh": {
+        "title": "收购汽车旅馆：核查淡季实际售出的间夜",
+        "audience": "汽车旅馆收购买家",
+        "summary": "对照住宿台账和结算记录。停用房、赠送住宿和取消订单对实售间夜的影响不同。",
+        "imageAlt": "夜间的汽车旅馆外观"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "hotel-lingerie",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-10",
+    "editions": {
+      "fr": {
+        "title": "Exploiter un petit hôtel : comparer deux offres de blanchisserie",
+        "audience": "Exploitants hôteliers",
+        "summary": "Comptez les ensembles réellement envoyés au lavage pendant une période définie. Vérifiez la fréquence des collectes avant de comparer un forfait à un prix par ensemble.",
+        "imageAlt": "Linge plié et fleur"
+      },
+      "en": {
+        "title": "Running a small hotel: comparing laundry service bids",
+        "audience": "Hotel operators",
+        "summary": "Count linen sets actually sent out during a defined period. Confirm pickup frequency before comparing a flat package with per-set pricing.",
+        "imageAlt": "Folded linens with a flower"
+      },
+      "zh": {
+        "title": "经营小型酒店：比较布草洗涤报价",
+        "audience": "酒店经营者",
+        "summary": "统计指定期间实际送洗的布草套数。比较包价与按套计价前，先确认取送频率。",
+        "imageAlt": "折好的布草和花朵"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "vendre-hotel-chambres",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-10",
+    "editions": {
+      "fr": {
+        "title": "Vendre un hôtel : documenter les chambres rénovées et celles à reprendre",
+        "audience": "Vendeurs d’hôtels",
+        "summary": "Donnez à chaque chambre une fiche avec photos datées, interventions et travaux incomplets. Un étage remis en peinture ne signifie pas que toutes les salles de bain ont été refaites.",
+        "imageAlt": "Chambre d’hôtel éclairée naturellement"
+      },
+      "en": {
+        "title": "Selling a hotel: documenting refurbished rooms and remaining work",
+        "audience": "Hotel sellers",
+        "summary": "Give each room a dated photo, work record and unfinished-items list. A freshly painted floor does not establish that all bathrooms were refurbished.",
+        "imageAlt": "Hotel guest room in daylight"
+      },
+      "zh": {
+        "title": "出售酒店：厘清已翻新客房与待完工程",
+        "audience": "酒店卖家",
+        "summary": "为每间客房建立带日期照片、已做工程和未完成项目的档案。整层刷漆不等于所有卫生间都已翻新。",
+        "imageAlt": "自然采光的酒店客房"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-commissions",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Que reste-t-il d’une nuitée à 150 $ ?",
+        "summary": "À 18 % de commission, la plateforme retient 27 $. Il reste 123 $ avant le ménage. Une vente directe à 130 $ avec 4 $ de frais rapporte 126 $.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Ordinateur sur une table de bois"
+      },
+      "en": {
+        "title": "What does a $150 booking actually earn?",
+        "summary": "At 18% the platform keeps $27, leaving $123 before housekeeping. A direct sale at $130 with $4 in fees returns $126.",
+        "audience": "Motel operators",
+        "imageAlt": "Laptop on a wooden table"
+      },
+      "zh": {
+        "title": "150元房费实际留下多少？",
+        "summary": "平台抽成18%，扣掉27元，清洁前还剩123元。直接预订130元，扣掉4元手续费反而剩126元。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "木桌上的笔记本电脑"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-chauffage",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Comment isoler le coût du chauffage en janvier ?",
+        "summary": "Si la consommation passe de 8 000 à 19 000 kWh, les 11 000 kWh supplémentaires comprennent aussi le séchage du linge et l’eau chaude.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Radiateur et thermostat"
+      },
+      "en": {
+        "title": "How much of January’s bill is heating?",
+        "summary": "An increase from 8,000 to 19,000 kWh includes dryer cycles and hot water as well as heating.",
+        "audience": "Motel operators",
+        "imageAlt": "Radiator and thermostat"
+      },
+      "zh": {
+        "title": "一月供暖成本如何拆分？",
+        "summary": "用电从八千升至一万九千度，多出的一万一千度还包括烘干和热水。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "散热器和温控器"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-depot",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "À qui reviennent les acomptes après la vente ?",
+        "summary": "Un groupe a versé 3 000 $ en mai pour septembre. Si la vente se fait en juin, le nouvel exploitant devra accueillir le groupe, mais la somme peut rester chez le vendeur.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Tasse et reçu au comptoir"
+      },
+      "en": {
+        "title": "Who holds deposits for stays after closing?",
+        "summary": "A group paid $3,000 in May for September. A June buyer may have to host the group while the seller still holds its cash.",
+        "audience": "Motel operators",
+        "imageAlt": "Cup and receipt on a counter"
+      },
+      "zh": {
+        "title": "交割后入住的订金由谁持有？",
+        "summary": "团队五月预付三千元，九月入住。六月交割后，买方要接待客人，钱却可能仍在卖方手里。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "柜台上的杯子与收据"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-menage",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Combien de chambres une équipe peut-elle préparer ?",
+        "summary": "Douze départs à 32 minutes exigent 384 minutes. Deux personnes entre 10 h et 13 h disposent de 360 minutes avant même les déplacements.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Lit préparé dans une chambre"
+      },
+      "en": {
+        "title": "Can the crew finish before check-in?",
+        "summary": "Twelve checkouts at 32 minutes need 384 minutes. Two staff from 10 to 1 have just 360 minutes before walking time.",
+        "audience": "Motel operators",
+        "imageAlt": "Made bed in a guest room"
+      },
+      "zh": {
+        "title": "房务团队能赶在入住前完工吗？",
+        "summary": "十二间退房各需32分钟，共384分钟。两人从十点到一点仅有360分钟，尚未计算走动。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "客房内铺好的床"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-tarif",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Pourquoi le tarif moyen augmente-t-il quand les ventes baissent ?",
+        "summary": "Cent nuitées à 110 $ donnent 11 000 $. Quatre-vingts à 130 $ donnent 10 400 $. Le tarif moyen gagne 20 $, mais le chiffre d’affaires perd 600 $.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Chambre de motel"
+      },
+      "en": {
+        "title": "Why can average rates rise while sales fall?",
+        "summary": "One hundred nights at $110 yield $11,000. Eighty at $130 yield $10,400. Rate climbs $20 while sales fall $600.",
+        "audience": "Motel operators",
+        "imageAlt": "Motel guest room"
+      },
+      "zh": {
+        "title": "为何平均房价上涨，收入却下降？",
+        "summary": "一百间夜每晚110元收入11000元。八十间夜每晚130元收入10400元。均价提高20元，总收入却少600元。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "汽车旅馆客房"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-revpar",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Comment comparer deux motels de tailles différentes ?",
+        "summary": "Sur 30 jours, 20 chambres ouvertes offrent 600 nuitées. Avec 42 000 $ de revenus de chambres, le revenu par chambre disponible atteint 70 $ par jour.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Documents et accessoires de calcul"
+      },
+      "en": {
+        "title": "How do you compare different room counts?",
+        "summary": "Over 30 days, 20 open rooms offer 600 room nights. Room revenue of $42,000 gives $70 per available room per day.",
+        "audience": "Motel operators",
+        "imageAlt": "Paperwork and calculating equipment"
+      },
+      "zh": {
+        "title": "客房数量不同的旅馆如何比较？",
+        "summary": "二十间房开放三十天，共六百个可售间夜。客房收入42000元，每间可售房每日收入70元。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "文件和计算工具"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-toiture",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Comment chiffrer une toiture sans oublier les fermetures ?",
+        "summary": "Six chambres bloquées pendant huit jours représentent 48 nuitées indisponibles. À 50 % d’occupation prévue, 24 ventes sont exposées.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Toit et fenêtres d’un bâtiment"
+      },
+      "en": {
+        "title": "What do roof repairs cost in lost nights?",
+        "summary": "Six units blocked for eight days remove 48 room nights. At 50% expected occupancy, 24 sales are at risk.",
+        "audience": "Motel operators",
+        "imageAlt": "Roof and windows of a building"
+      },
+      "zh": {
+        "title": "修屋顶要计入多少停业损失？",
+        "summary": "六间房停用八天，少48个可售间夜。预计入住率50%，受影响的是24个间夜。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "建筑的屋顶与窗户"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-neige",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Une déneigeuse peut-elle entrer quand le motel est complet ?",
+        "summary": "Un plan de 28 places peut en perdre quatre au stockage de la neige. Avec 22 chambres et trois employés en voiture, il manque déjà une place.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Équipement de déneigement"
+      },
+      "en": {
+        "title": "Can the plow get through a full lot?",
+        "summary": "A 28-space lot may lose four stalls to snow storage. With 22 occupied rooms using one car each and three staff cars, one space is already missing.",
+        "audience": "Motel operators",
+        "imageAlt": "Snow removal equipment"
+      },
+      "zh": {
+        "title": "满房时铲雪车能进入停车场吗？",
+        "summary": "28个车位中若有4个用于堆雪，22间房各一辆车加3辆员工车，已经少一个车位。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "除雪设备"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-piscine",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "La piscine justifie-t-elle son coût saisonnier ?",
+        "summary": "Pour couvrir 9 000 $ de dépenses à 75 $ de marge par nuitée supplémentaire, il faudrait 120 ventes de plus pendant la saison.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Reflets bleus d’une piscine"
+      },
+      "en": {
+        "title": "Does the pool earn its seasonal cost?",
+        "summary": "Covering $9,000 at a $75 contribution per incremental night takes 120 additional room nights during the season.",
+        "audience": "Motel operators",
+        "imageAlt": "Blue reflections in a pool"
+      },
+      "zh": {
+        "title": "泳池能收回季节性成本吗？",
+        "summary": "季节支出9000元，每新增间夜贡献75元，需多售120个间夜。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "泳池里的蓝色水面倒影"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-autocars",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Faut-il accepter un groupe de 15 chambres ?",
+        "summary": "Quinze chambres à 95 $ donnent 1 425 $. Une chambre gratuite pour le chauffeur porte le bloc à seize chambres, soit 89,06 $ par chambre occupée.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Petit autocar de tourisme"
+      },
+      "en": {
+        "title": "Should you accept a 15-room bus group?",
+        "summary": "Fifteen rooms at $95 bring $1,425. A free driver room takes the block to sixteen, or $89.06 per occupied room.",
+        "audience": "Motel operators",
+        "imageAlt": "Small tour coach"
+      },
+      "zh": {
+        "title": "要不要接十五间房的旅行团？",
+        "summary": "十五间每晚95元，共1425元。司机免费房使实际占用达到十六间，每间收入89.06元。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "小型旅游客车"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-remplacement",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Combien coûte le remplacement du propriétaire à la réception ?",
+        "summary": "Une présence de 35 heures par semaine pendant 48 semaines représente 1 680 heures. À 24 $ par heure, le salaire de base atteint 40 320 $.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Intérieur d’un hall d’accueil"
+      },
+      "en": {
+        "title": "What would replacing the owner at reception cost?",
+        "summary": "Thirty-five hours a week for 48 weeks is 1,680 hours. At $24 per hour, base wages reach $40,320.",
+        "audience": "Motel operators",
+        "imageAlt": "Lobby interior"
+      },
+      "zh": {
+        "title": "替代业主值前台要花多少钱？",
+        "summary": "每周35小时、每年48周即1680小时。时薪24元，基本工资共40320元。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "接待大厅内部"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-eau",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Comment tester la capacité d’eau chaude ?",
+        "summary": "Un essai à midi dans une chambre vide ne reproduit pas huit douches à 7 h pendant le premier cycle de lavage.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Outils de plomberie"
+      },
+      "en": {
+        "title": "Can hot water keep up with morning demand?",
+        "summary": "A noon test in an empty room misses eight showers at 7 a.m. during the first laundry cycle.",
+        "audience": "Motel operators",
+        "imageAlt": "Plumbing tools and fittings"
+      },
+      "zh": {
+        "title": "早高峰热水够用吗？",
+        "summary": "中午空房试水，无法重现早七点八间房同时淋浴、洗衣机运转的情况。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "水管维修工具和接头"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-evenements",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Un festival explique-t-il le bénéfice annuel ?",
+        "summary": "Quatre nuits à 240 $ au lieu de 140 $ pour 18 chambres vendues chaque soir créent 7 200 $ de recettes supplémentaires.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Salle de conférence vide"
+      },
+      "en": {
+        "title": "How much profit depends on one festival?",
+        "summary": "Four nights at $240 instead of $140 across 18 rooms sold each night add $7,200 in revenue.",
+        "audience": "Motel operators",
+        "imageAlt": "Empty conference room"
+      },
+      "zh": {
+        "title": "全年利润有多少靠一次节庆？",
+        "summary": "连续四晚每天售18间，单价由140元涨到240元，额外收入7200元。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "空置的会议厅"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-arrivees",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Que vérifier pour les arrivées après minuit ?",
+        "summary": "Une réservation du vendredi peut être classée absente à la clôture de nuit avant que le voyageur arrive à 0 h 30 samedi.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Malle de voyage ancienne"
+      },
+      "en": {
+        "title": "What happens to arrivals after midnight?",
+        "summary": "A Friday booking may become a no-show during the night audit before the traveller arrives Saturday at 12:30 a.m.",
+        "audience": "Motel operators",
+        "imageAlt": "Vintage travel trunk"
+      },
+      "zh": {
+        "title": "午夜到店如何交接？",
+        "summary": "周五订单可能在夜审时被标记未到，而旅客周六零点半才抵达。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "复古旅行箱"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-franchise",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Quels travaux la bannière demandera-t-elle au repreneur ?",
+        "summary": "Un devis de 4 500 $ par chambre pour 30 unités représente 135 000 $ avant la réception, les enseignes et les honoraires.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Façade d’un motel routier"
+      },
+      "en": {
+        "title": "What upgrades will a brand require of the buyer?",
+        "summary": "A $4,500 quote per room across 30 units means $135,000 before reception, signage or fees.",
+        "audience": "Motel operators",
+        "imageAlt": "Roadside motel exterior"
+      },
+      "zh": {
+        "title": "品牌方会要求买家做哪些改造？",
+        "summary": "三十间房每间改造4500元，共135000元，尚未包括前台、招牌和其他费用。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "公路汽车旅馆外观"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-forfaits",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Quelle part du forfait revient à la chambre ?",
+        "summary": "Pour un forfait de 230 $ comprenant deux billets de 35 $ et deux déjeuners à 15 $, une ventilation simple laisse 130 $ pour la nuit.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Route ouverte au lever du jour"
+      },
+      "en": {
+        "title": "How much of a package is room revenue?",
+        "summary": "A $230 package with two $35 tickets and two $15 breakfasts leaves $130 for the room on a simple allocation.",
+        "audience": "Motel operators",
+        "imageAlt": "Open road at sunrise"
+      },
+      "zh": {
+        "title": "套餐中多少属于房费？",
+        "summary": "230元套餐含两张35元门票和两份15元早餐，简单拆分后房费为130元。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "日出时的公路"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-annulations",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Quand une annulation coûte-t-elle une vente ?",
+        "summary": "Sur dix annulations à 125 $, six chambres revendues à 115 $ récupèrent 690 $. L’écart brut tombe à 560 $ avant pénalités.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Chambre avec lampe et oreillers"
+      },
+      "en": {
+        "title": "When does a cancellation actually lose a sale?",
+        "summary": "Of ten cancellations at $125, six resales at $115 recover $690. The gross gap falls to $560 before penalties.",
+        "audience": "Motel operators",
+        "imageAlt": "Guest room with a lamp and pillows"
+      },
+      "zh": {
+        "title": "取消订单一定造成损失吗？",
+        "summary": "十间125元的订单取消后，六间以115元转售，收回690元，罚金前差额为560元。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "带台灯和枕头的客房"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-cuisine",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Le déjeuner inclus couvre-t-il ses pertes ?",
+        "summary": "Préparer 60 portions à 3 $ pour 45 convives revient à 4 $ par personne servie, avant la main-d’œuvre.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Assiette de pâtisseries"
+      },
+      "en": {
+        "title": "How costly is waste at breakfast?",
+        "summary": "Preparing 60 portions at $3 for 45 diners costs $4 per guest served before labour.",
+        "audience": "Motel operators",
+        "imageAlt": "Plate of baked breakfast items"
+      },
+      "zh": {
+        "title": "免费早餐的浪费成本有多高？",
+        "summary": "按每份3元备60份，实际45人用餐，人均已达4元，尚未算人工。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "盘中的烘焙早餐"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-buanderie",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "La buanderie peut-elle absorber un départ collectif ?",
+        "summary": "Avec 96 kg à traiter et 12 kg utiles par cycle, il faut huit charges. À 45 minutes sur une seule machine, le lavage prend six heures.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Machines d’une buanderie"
+      },
+      "en": {
+        "title": "Can laundry handle a group checkout?",
+        "summary": "At 96 kg and a working load of 12 kg, eight cycles are needed. At 45 minutes each, one washer takes six hours.",
+        "audience": "Motel operators",
+        "imageAlt": "Washing machines in a laundromat"
+      },
+      "zh": {
+        "title": "洗衣房能应付团队集中退房吗？",
+        "summary": "96公斤布草，每次实际洗12公斤，需要八轮。每轮45分钟，一台机器需六小时。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "洗衣房内的洗衣机"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-contrats",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Quel risque présente un seul client industriel ?",
+        "summary": "Un chantier qui réserve huit chambres quatre nuits par semaine pendant 25 semaines apporte 800 nuitées. Sur 4 000 vendues, cela représente 20 %.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Main écrivant dans un carnet"
+      },
+      "en": {
+        "title": "How exposed is the motel to one industrial client?",
+        "summary": "A crew using eight rooms four nights a week for 25 weeks contributes 800 nights. That is 20% of 4,000 nights sold.",
+        "audience": "Motel operators",
+        "imageAlt": "Hand writing in a notebook"
+      },
+      "zh": {
+        "title": "单一企业客户带来多大风险？",
+        "summary": "工程队每周四晚订八间、持续25周，共800间夜，占全年4000间夜的20%。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "在笔记本上记录的手"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-logiciel",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Que faut-il transférer le soir de la vente ?",
+        "summary": "Le logiciel de réception indique 19 arrivées demain, le gestionnaire de canaux en affiche 17. Les deux réservations téléphoniques peuvent expliquer la différence.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Portable et carnet sur un bureau"
+      },
+      "en": {
+        "title": "What needs to move on closing night?",
+        "summary": "Reception shows 19 arrivals tomorrow and the channel manager shows 17. Two phone bookings may explain the difference.",
+        "audience": "Motel operators",
+        "imageAlt": "Laptop and notebook on a desk"
+      },
+      "zh": {
+        "title": "交割当晚要移交哪些数据？",
+        "summary": "前台系统显示明天19笔入住，渠道系统只有17笔，两笔电话预订可能正是差额。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "桌上的笔记本电脑和记事本"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  },
+  {
+    "slug": "motel-tresorerie",
+    "propertyType": "hotel-motel",
+    "date": "2026-12-17",
+    "editions": {
+      "fr": {
+        "title": "Quel coussin prévoir pour la basse saison ?",
+        "summary": "Des déficits successifs de 8 000 $, 12 000 $ et 5 000 $ créent un creux de 25 000 $. Un bon mois de juillet ne paie pas à temps les salaires de mars.",
+        "audience": "Exploitants de motels",
+        "imageAlt": "Calculatrice et documents comptables"
+      },
+      "en": {
+        "title": "How much cash bridges the low season?",
+        "summary": "Consecutive shortfalls of $8,000, $12,000 and $5,000 create a $25,000 trough. Strong July sales arrive too late for March payroll.",
+        "audience": "Motel operators",
+        "imageAlt": "Calculator and accounting documents"
+      },
+      "zh": {
+        "title": "淡季周转金怎样估算？",
+        "summary": "连续三个月分别短缺八千、一万二和五千元，累计缺口两万五千元。七月旺季收入赶不上三月发薪。",
+        "audience": "汽车旅馆经营者",
+        "imageAlt": "计算器和会计资料"
+      }
+    },
+    "cover": "cover.jpg",
+    "coverWidths": [
+      480,
+      800
+    ]
+  }
+]

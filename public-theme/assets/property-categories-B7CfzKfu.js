@@ -1,0 +1,1 @@
+var e=[`hotel-motel`],t={en:{title:`Daycare subsidy status`,all:`All daycares`,subsidized:`Subsidized`,"non-subsidized":`Non-subsidized`},fr:{title:`Statut de subvention de la garderie`,all:`Toutes les garderies`,subsidized:`Subventionnée`,"non-subsidized":`Non subventionnée`},zh:{title:`托儿机构补贴情况`,all:`全部托儿机构`,subsidized:`有政府补贴`,"non-subsidized":`无政府补贴`}};export{e as n,t};

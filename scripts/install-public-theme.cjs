@@ -1,0 +1,29 @@
+const fs=require('node:fs');
+const path=require('node:path');
+
+const home=/^\/(?:fr|en|zh)\/$/;
+const other=/^\/(?:(?:fr|en|zh)\/(?:proprietes(?:\/(?:\d{1,12}|hotels-motels))?|(?:ressources|resources)(?:\/(?:faq|methodologie))?|commercial(?:\/[a-z0-9-]+)?|taxe-de-bienvenue)|ressources\/[a-z0-9-]+\/(?:fr|en|zh))\/$/;
+const asset=/^(?:[a-z0-9_][a-z0-9_.-]*\/)*[a-z0-9_][a-z0-9_.-]*\.(?:css|js|mjs|json|svg|webp|avif|jpg|png|woff2?|glb|mp4|webm|txt)$/i;
+
+function installPublicTheme(root,publicDir,release){
+ const source=path.join(root,'public-theme');
+ const {routes,assets,baseline,version}=JSON.parse(fs.readFileSync(path.join(source,'theme-manifest.json'),'utf8'));
+ if(!/^[a-f0-9]{16}$/.test(version)||Object.keys(routes).length>220||assets.length>550)throw Error('Invalid public theme manifest');
+ function copy(name,target){
+  const dest=path.join(publicDir,target);
+  fs.mkdirSync(path.dirname(dest),{recursive:true});
+  fs.copyFileSync(path.join(source,name),dest);
+ }
+ for(const [route,metadata] of Object.entries(routes)){
+  if(route!=='/'&&!home.test(route)&&!other.test(route))throw Error('Invalid public theme route '+route);
+  if(!Array.isArray(metadata.hashes)||metadata.hashes.length>12||metadata.hashes.some(hash=>!/^[A-Za-z0-9+/]{43}=$/.test(hash)))throw Error('Invalid theme CSP metadata');
+  copy(route.slice(1)+'index.html','_theme'+route+'index.html');
+ }
+ for(const file of assets){
+  if(!asset.test(file)||file.split('/').some(segment=>segment==='..')||/^(?:admin|data|api|_theme|assets\/(?:main|covers|listings))\//.test(file))throw Error('Invalid public theme asset '+file);
+  copy(file,file);
+ }
+ fs.writeFileSync(path.join(release,'public-theme-inputs.mjs'),'export const theme='+JSON.stringify({routes,baseline,version})+';\n');
+ return {routes:Object.keys(routes).length,version};
+}
+module.exports={installPublicTheme};

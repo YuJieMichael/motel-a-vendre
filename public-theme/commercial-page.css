@@ -1,0 +1,105 @@
+#root .commercial-page {
+  color: var(--site-navy, #172d3a);
+  padding-block: clamp(1.5rem, 4vw, 4rem);
+  overflow-wrap: anywhere;
+}
+
+.commercial-breadcrumb {
+  font-size: .85rem;
+  margin-block-end: 1.25rem;
+}
+
+#root .commercial-page .resource-story {
+  margin-inline: auto;
+  padding: 0;
+}
+
+#root .commercial-page .resource-story > header {
+  margin-block-end: clamp(1rem, 2.5vw, 2rem);
+}
+
+#root .commercial-page a.home-editorial-action.is-solid,
+.commercial-margin button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .6rem 1rem;
+  color: #fff;
+  background: var(--site-navy, #172d3a);
+  text-decoration: none;
+}
+
+.commercial-related ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .65rem 1.5rem;
+}
+
+#root .commercial-related li {
+  margin: 0;
+}
+
+#root .commercial-offer,
+.commercial-margin {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--site-line, #daded8);
+  background: var(--site-paper, #f8f4ec);
+}
+
+.commercial-margin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: end;
+  gap: 1rem;
+}
+
+.commercial-margin label {
+  display: grid;
+  gap: .35rem;
+}
+
+.commercial-margin input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: .55rem;
+}
+
+.commercial-margin button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.commercial-margin output {
+  grid-column: 1 / -1;
+  min-block-size: 1.75em;
+  font-weight: 650;
+}
+
+.commercial-skip:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.commercial-skip:focus {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  z-index: 100;
+  padding: .6rem 1rem;
+  color: #fff;
+  background: #172d3a;
+}
+
+@media print {
+  #root > :is(.static-public-header,.home-editorial-footer),
+  .commercial-skip,
+  .commercial-print-note,
+  .commercial-page .home-editorial-action {
+    display: none !important;
+  }
+
+  #root .commercial-page {
+    color: #000;
+    background: #fff;
+    padding: 0;
+  }
+}
