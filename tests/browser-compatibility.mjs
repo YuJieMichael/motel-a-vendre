@@ -10,9 +10,7 @@ const root=path.resolve(fileURLToPath(new URL('../',import.meta.url)));
 const dist=path.join(root,'release/public');
 const site="motel";
 const languages=['fr','en','zh'];
-const compatibility=fs.readFileSync(path.join(dist,'browser-compatibility.css'),'utf8');
-assert.match(compatibility,/-webkit-text-size-adjust:\s*100%/);
-assert.match(compatibility,/(?:^|\s)text-size-adjust:\s*100%/);
+const stylesheetCache=new Map();
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.xml':'application/xml'};
 const files=fs.readdirSync(dist,{recursive:true}).filter(name=>name.endsWith('.html'));
 const normalize=name=>name.split(path.sep).join('/');
@@ -27,7 +25,18 @@ for(const name of pages){
  const html=fs.readFileSync(path.join(dist,name),'utf8');
  assert.doesNotMatch(html,/<meta[^>]*name="viewport"[^>]*(?:user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:[,\s"]|$))/i,name);
  if(/<meta\b[^>]*name="viewport"/i.test(html)){
-  assert.ok(html.includes('browser-compatibility.css'),name+' missing compatibility layer');
+  const route=new URL('/'+normalize(name).replace(/^_theme\//,''),'https://preview.invalid');
+  const sheets=[...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)].map(match=>/href="([^"]+)"/.exec(match[0])?.[1]).filter(Boolean);
+  const compatible=sheets.some(href=>{
+   const url=new URL(href,route);
+   if(url.origin!==route.origin)return false;
+   const file=path.resolve(dist,url.pathname.slice(1));
+   if(!file.startsWith(dist+path.sep)||!fs.existsSync(file))return false;
+   if(!stylesheetCache.has(file))stylesheetCache.set(file,fs.readFileSync(file,'utf8'));
+   const css=stylesheetCache.get(file);
+   return css.includes('--compat-viewport-height')&&/-webkit-text-size-adjust:\s*100%/.test(css)&&/text-size-adjust:\s*100%/.test(css);
+  });
+  assert.ok(compatible,name+' missing compatibility layer');
  }
 }
 let catalogue;

@@ -24,7 +24,11 @@ function installPublicTheme(root,publicDir,release){
   const markup=fs.readFileSync(path.join(source,filename),'utf8');
   const stylesheet='<link rel="stylesheet" href="/browser-compatibility.css?v=20261221">';
   fs.mkdirSync(path.dirname(destination),{recursive:true});
-  fs.writeFileSync(destination,markup.includes('/browser-compatibility.css')?markup:markup.replace('</head>',stylesheet+'</head>'));
+  const bundled=[...markup.matchAll(/<link\b[^>]*href="\/(assets\/[a-zA-Z0-9_-]+\.css)"[^>]*>/g)].some(match=>{
+   const cssPath=path.join(source,match[1]);
+   return fs.existsSync(cssPath)&&fs.readFileSync(cssPath,'utf8').includes('--compat-viewport-height');
+  });
+  fs.writeFileSync(destination,bundled||markup.includes('/browser-compatibility.css')?markup:markup.replace('</head>',stylesheet+'</head>'));
  }
  for(const file of assets){
   if(!asset.test(file)||file.split('/').some(segment=>segment==='..')||/^(?:admin|data|api|_theme|assets\/(?:main|covers|listings))\//.test(file))throw Error('Invalid public theme asset '+file);
