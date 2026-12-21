@@ -43,3 +43,24 @@ test('public frontend replaces the old theme without moving account or listing r
  assert.equal(homepage.headers.get('X-MAV-Frontend-Version'),theme.version);
  assert.doesNotMatch(await homepage.text(),/\/fr\/proprietes\/100021\//);
 });
+
+test('localized HTML and seller bundle preserve UTF-8 and the analytics policy stays public',async()=>{
+ const manifest=JSON.parse(await readFile(new URL('../public-theme/theme-manifest.json',import.meta.url),'utf8'));
+ const text=async file=>new TextDecoder('utf-8',{fatal:true}).decode(await readFile(new URL('../public-theme/'+file,import.meta.url)));
+ for(const route of Object.keys(manifest.routes)){
+  const html=await text(route.slice(1)+'index.html');
+  assert.doesNotMatch(html,/[\ufffd]|["'>]\?{2,}(?=["'<])/u,route);
+ }
+ for(const file of manifest.assets.filter(name=>/\/(?:publish-property|newsletter-banner)-[^/]+\.js$/.test(name))){
+  const js=await text(file);
+  assert.doesNotMatch(js,/[\ufffd]|["']\?{3,}["']/u,file);
+ }
+ const seller=manifest.assets.find(name=>/\/publish-property-[^/]+\.js$/.test(name));
+ assert.match(await text(seller),/Envoyez les d\u00e9tails/);
+ assert.match(await text(seller),/\u5df2\u6536\u5230\u53d1\u5e03\u7533\u8bf7/);
+ const zh=await request('/zh/resources/faq/');
+ assert.match(await zh.text(),/aria-label="\u4e3b\u5bfc\u822a"/);
+ assert.match(zh.headers.get('content-security-policy'),/https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js\//);
+ const account=await request('/fr/compte/');
+ assert.doesNotMatch(account.headers.get('content-security-policy'),/cloudflareinsights/);
+});

@@ -1,0 +1,1 @@
+import{Bt as e}from"./index-Ds5E-a9X.js";var t=e(`Check`,[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]);export{t};

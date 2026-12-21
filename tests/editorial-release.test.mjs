@@ -54,7 +54,8 @@ test('editorial catalogue uses D1 inventory and sitemap does not revive withdraw
  const sitemap=await (await request('/sitemap.xml')).text();
  assert.match(sitemap,/\/ressources\/motel-nuitees\/fr\//);
  assert.match(sitemap,/\/fr\/proprietes\/hotels-motels\//);
- assert.doesNotMatch(sitemap,/\/fr\/proprietes\/100021\/|\/fr\/proprietes\/<\/loc>|\/fr\/compte\//);
+ assert.match(sitemap,/\/fr\/proprietes\/<\/loc>/);
+ assert.doesNotMatch(sitemap,/\/fr\/proprietes\/100021\/|\/fr\/compte\//);
  assert.equal((await request('/fr/proprietes/100021/')).status,404);
  const tracked=await request('/fr/proprietes/hotels-motels/?utm_source=test');
  assert.equal(tracked.headers.get('x-robots-tag'),null);

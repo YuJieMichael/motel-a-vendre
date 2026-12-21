@@ -22,7 +22,6 @@ function eligible(path,entry,catalogue,status){
  if(entry.robots!=='index,follow')return false;
  if(entry.kind!=='inventory')return true;
  if(status!=='live')return false;
- if(/^\/(?:fr|en|zh)\/proprietes\/$/.test(path))return false;
  return selected(entry,catalogue).length>=(entry.selection==='laurentides'?3:1);
 }
 function qualifiedSearch(params){

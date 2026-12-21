@@ -32,6 +32,6 @@ export async function serveTheme(request,env,path,{status,editorialVersion,noind
   markup=markup.replace(/<meta name="robots" content="[^"]*">/,'<meta name="robots" content="noindex,follow">');
  }
  const scripts=hashes.map(hash=>" 'sha256-"+hash+"'").join('');
- const csp="default-src 'self'; script-src 'self'"+scripts+"; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+ const csp="default-src 'self'; script-src 'self'"+scripts+" https://static.cloudflareinsights.com/beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
  return {reply:new Response(request.method==='HEAD'?null:markup,{headers}),csp};
 }
